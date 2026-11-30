@@ -17,6 +17,7 @@ const Reports = React.memo(function Reports() {
         if (el) el.scrollTop = 0;
     };
 
+    // modals.reports 作為依賴：每次開啟報表時重算，讓「今天」即時反映開啟當下的日期
     const timeRange = React.useMemo(() => {
         if (timeFilter === 'all') return null;
         const now = new Date();
@@ -50,7 +51,7 @@ const Reports = React.memo(function Reports() {
             }
         }
         return null;
-    }, [timeFilter, customStart, customEnd]);
+    }, [timeFilter, customStart, customEnd, modals.reports]);
 
     const filteredLogs = React.useMemo(() => {
         return logs.filter(l => {
