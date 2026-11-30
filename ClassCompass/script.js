@@ -128,13 +128,16 @@ const SettingsPanel = ({ settings, updateSetting, onClose }) => (
 const Navbar = ({ students, activeTab, onTabClick, onReset, showSettings, onToggleSettings }) => {
     const navItems = [
         { id: 'roster', label: '班級名冊', iconName: 'layout-grid' },
-        { id: 'duplicates', label: '同名查詢', iconName: 'users' },
-        { id: 'search', label: '智慧搜尋', iconName: 'search' }
+        { id: 'search', label: '智慧搜尋', iconName: 'search' },
+        { id: 'duplicates', label: '同名查詢', iconName: 'users' }
     ];
 
-    const tabBtnClass = (id) => `flex items-center gap-2 px-4 py-1.5 rounded-lg text-sm font-medium transition-all shrink-0 min-h-10 ${activeTab === id
-        ? 'bg-white text-primary-600 shadow-sm'
-        : 'text-slate-500 hover:text-slate-700'
+    const tabBtnClass = (id, compact = false) => `flex items-center justify-center rounded-lg font-medium transition-all min-h-10 ${compact
+        ? 'gap-1.5 px-1 text-xs'
+        : 'gap-2 px-4 py-1.5 text-sm shrink-0'
+        } ${activeTab === id
+            ? 'bg-white text-primary-600 shadow-sm'
+            : 'text-slate-500 hover:text-slate-700'
         }`;
 
     return (
@@ -184,15 +187,15 @@ const Navbar = ({ students, activeTab, onTabClick, onReset, showSettings, onTogg
                 </div>
 
                 {students.length > 0 && (
-                    <div className="sm:hidden pb-2 -mx-1 px-1 overflow-x-auto no-scrollbar">
-                        <nav className="flex bg-slate-100 p-1 rounded-xl w-max min-w-full gap-1">
+                    <div className="sm:hidden pb-2">
+                        <nav className="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-xl">
                             {navItems.map(item => (
                                 <button
                                     key={item.id}
                                     onClick={() => onTabClick(item.id)}
-                                    className={tabBtnClass(item.id)}
+                                    className={tabBtnClass(item.id, true)}
                                 >
-                                    <Icon name={item.iconName} size={16} />
+                                    <Icon name={item.iconName} size={15} />
                                     {item.label}
                                 </button>
                             ))}
