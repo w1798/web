@@ -132,57 +132,73 @@ const Navbar = ({ students, activeTab, onTabClick, onReset, showSettings, onTogg
         { id: 'search', label: '智慧搜尋', iconName: 'search' }
     ];
 
+    const tabBtnClass = (id) => `flex items-center gap-2 px-4 py-1.5 rounded-lg text-sm font-medium transition-all shrink-0 min-h-10 ${activeTab === id
+        ? 'bg-white text-primary-600 shadow-sm'
+        : 'text-slate-500 hover:text-slate-700'
+        }`;
+
     return (
         <header className="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-slate-200">
-            <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                    <div className="bg-primary-600 p-2 rounded-lg text-white">
-                        <Icon name="compass" size={20} />
+            <div className="max-w-7xl mx-auto px-4">
+                <div className="h-14 sm:h-16 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3 min-w-0 shrink-0">
+                        <div className="bg-primary-600 p-2 rounded-lg text-white shrink-0">
+                            <Icon name="compass" size={20} />
+                        </div>
+                        <h1 className="text-base sm:text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary-600 to-primary-800 whitespace-nowrap">
+                            學生學籍查詢系統
+                        </h1>
                     </div>
-                    <h1 className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary-600 to-primary-800">
-                        學生學籍查詢系統
-                    </h1>
+
+                    {students.length > 0 && (
+                        <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+                            <nav className="hidden sm:flex bg-slate-100 p-1 rounded-xl">
+                                {navItems.map(item => (
+                                    <button
+                                        key={item.id}
+                                        onClick={() => onTabClick(item.id)}
+                                        className={tabBtnClass(item.id)}
+                                    >
+                                        <Icon name={item.iconName} size={16} />
+                                        {item.label}
+                                    </button>
+                                ))}
+                            </nav>
+                            <button
+                                onClick={onToggleSettings}
+                                className={`min-w-10 min-h-10 flex items-center justify-center rounded-lg transition-colors ${showSettings ? 'bg-primary-100 text-primary-600' : 'text-slate-400 hover:text-slate-600 hover:bg-slate-100'
+                                    }`}
+                                title="設定"
+                            >
+                                <Icon name="settings" size={18} />
+                            </button>
+                            <button
+                                onClick={onReset}
+                                className="min-w-10 min-h-10 flex items-center justify-center rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 transition-colors"
+                                title="重設資料"
+                            >
+                                <Icon name="trash-2" size={20} />
+                            </button>
+                        </div>
+                    )}
                 </div>
 
                 {students.length > 0 && (
-                    <div className="flex items-center gap-2">
-                        <nav className="flex bg-slate-100 p-1 rounded-xl">
+                    <div className="sm:hidden pb-2 -mx-1 px-1 overflow-x-auto no-scrollbar">
+                        <nav className="flex bg-slate-100 p-1 rounded-xl w-max min-w-full gap-1">
                             {navItems.map(item => (
                                 <button
                                     key={item.id}
                                     onClick={() => onTabClick(item.id)}
-                                    className={`flex items-center gap-2 px-4 py-1.5 rounded-lg text-sm font-medium transition-all ${activeTab === item.id
-                                            ? 'bg-white text-primary-600 shadow-sm'
-                                            : 'text-slate-500 hover:text-slate-700'
-                                        }`}
+                                    className={tabBtnClass(item.id)}
                                 >
                                     <Icon name={item.iconName} size={16} />
                                     {item.label}
                                 </button>
                             ))}
                         </nav>
-                        <button
-                            onClick={onToggleSettings}
-                            className={`p-2 rounded-lg transition-colors ${showSettings ? 'bg-primary-100 text-primary-600' : 'text-slate-400 hover:text-slate-600 hover:bg-slate-100'
-                                }`}
-                            title="設定"
-                        >
-                            <Icon name="settings" size={18} />
-                        </button>
                     </div>
                 )}
-
-                <div className="flex items-center gap-4">
-                    {students.length > 0 && (
-                        <button
-                            onClick={onReset}
-                            className="p-2 text-slate-400 hover:text-red-500 transition-colors"
-                            title="重設資料"
-                        >
-                            <Icon name="trash-2" size={20} />
-                        </button>
-                    )}
-                </div>
             </div>
         </header>
     );
