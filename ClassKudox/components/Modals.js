@@ -543,7 +543,7 @@ function Modals() {
 
             {/* STUDENT/GROUP PROFILE MODAL */}
             <div id="studentProfileModal" className={`modal-overlay ${modals.studentProfile ? '' : 'hidden'}`} style={{ zIndex: 2200 }}>
-                <div className="modal-content profile-modal" style={{ width: '90%', maxWidth: '950px', padding: '1.5rem' }}>
+                <div className="modal-content profile-modal" style={{ width: '90vw', maxWidth: '1400px', padding: '1.5rem' }}>
                     <div className="modal-header">
                         <h2 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                             <span id="currentProfileName">{cIds.length > 1 ? (hasGroupContext ? '群組點數' : '多重獎勵') : cId}</span>
@@ -660,7 +660,7 @@ function Modals() {
                             <div className="profile-tab-content active" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                                 <div className="input-group">
                                     <label>1. 選擇贈與對象 (可多選)</label>
-                                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(100px, 1fr))', gap: '0.4rem', maxHeight: '200px', overflowY: 'auto', padding: '0.5rem', border: '1px solid var(--border-color)', borderRadius: '8px' }}>
+                                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(100px, 1fr))', gap: '0.4rem', maxHeight: '320px', overflowY: 'auto', padding: '0.5rem', border: '1px solid var(--border-color)', borderRadius: '8px' }}>
                                         {students.filter(s => s.id !== cId).map(s => (
                                             <label key={s.id} style={{ display: 'flex', gap: '0.4rem', alignItems: 'center', background: '#fff', padding: '0.3rem', borderRadius: '4px', border: '1px solid #e2e8f0', cursor: 'pointer' }}>
                                                 <input type="checkbox" checked={giftRecipients.includes(s.id)} onChange={(e) => {
@@ -679,8 +679,8 @@ function Modals() {
                                     <div className="input-group" style={{ margin: 0 }}>
                                         <label>3. 手續費</label>
                                         <div style={{ display: 'flex', gap: '0.3rem', alignItems: 'center' }}>
-                                            每 <input type="number" style={{ width: '60px' }} value={giftFeeInt} onChange={e => { const v = Number(e.target.value); setGiftFeeInt(v); if(window.saveGiftSettings) window.saveGiftSettings({gInt:v}); }} /> 
-                                            點扣 <input type="number" style={{ width: '60px' }} value={giftFeeStep} onChange={e => { const v = Number(e.target.value); setGiftFeeStep(v); if(window.saveGiftSettings) window.saveGiftSettings({gStep:v}); }} />
+                                            每 <input type="number" style={{ width: '85px' }} value={giftFeeInt} onChange={e => { const v = Number(e.target.value); setGiftFeeInt(v); if(window.saveGiftSettings) window.saveGiftSettings({gInt:v}); }} /> 
+                                            點扣 <input type="number" style={{ width: '85px' }} value={giftFeeStep} onChange={e => { const v = Number(e.target.value); setGiftFeeStep(v); if(window.saveGiftSettings) window.saveGiftSettings({gStep:v}); }} /> 點
                                         </div>
                                     </div>
                                     <div className="checkbox-group">
