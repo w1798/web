@@ -7,7 +7,7 @@
 
 <script>
     document.documentElement.style.visibility = 'hidden';
-    const APP_VER = "1.00c";
+    const APP_VER = "1.00d";
 </script>
 
 <script src="../loader_engine.js?ver=1.00d"></script>
@@ -51,12 +51,14 @@
                     <small style="color: #888; margin-right: 5px;">加入常用:</small>
                     <button class="secondary" style="padding: 2px 6px; font-size: 12px; margin-right: 4px;" onclick="insertSym('\\t')">Tab</button>
                     <button class="secondary" style="padding: 2px 6px; font-size: 12px;" onclick="insertSym('\\n')">換行</button>
-                </div>                 
+                </div>
+                <button class="secondary" id="themeBtn" onclick="toggleTheme()">☀️淺色模式</button>                 
            
             </div>
         </div>
         <div class="exec-zone">
     
+            <div class="tool-item">複製 <select id="repeatTens" aria-label="複製次數十位數"></select><select id="repeatOnes" aria-label="複製次數個位數"></select> 次 <button onclick="process('repeat')">執行</button></div>
             <div class="tool-item">以 <input type="text" id="joinChar" style="width:30px" placeholder=" "> 串接 <button onclick="process('join')">執行</button></div>
             <div class="tool-item">以 <input type="text" id="splitChar" style="width:30px"> 分割 <button onclick="process('split')">執行</button></div>
             <span class="divider">|</span>
@@ -79,8 +81,6 @@
             <button class="secondary" style="background:#dc2626; margin-left: 10px;" onclick="resetTools()">重置參數</button>
             <span class="divider">|</span>
             <button class="red" onclick="undo()">⟲ 上一步</button>
-            <span class="divider">|</span>
-            <button class="secondary" id="themeBtn" onclick="toggleTheme()">☀️淺色模式</button>
         </div>
     </header>
     <main>

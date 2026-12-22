@@ -37,7 +37,7 @@ function undo() { if (history.length > 0) { out.value = history.pop(); updateSta
 
 function resetTools() {
     ['joinChar','splitChar','filterText','prefix','suffix','regFind','regRep','delChar'].forEach(id => document.getElementById(id).value = '');
-    ['numPad','headCount','tailCount'].forEach(id => document.getElementById(id).value = (id==='numPad'?'1':'0'));
+    ['numPad','headCount','tailCount','repeatTens','repeatOnes'].forEach(id => document.getElementById(id).value = (id==='numPad'?'1':'0'));
 }
 
 function updateStats() {
@@ -177,6 +177,15 @@ function handleEscape(str) {
 
 function process(type) {
     saveHistory();
+    if (type === 'repeat') {
+        const tens = parseInt(document.getElementById('repeatTens').value, 10) || 0;
+        const ones = parseInt(document.getElementById('repeatOnes').value, 10) || 0;
+        const count = tens * 10 + ones;
+        const separator = in1.value.endsWith('\n') ? '' : '\n';
+        out.value = Array(count).fill(in1.value).join(separator);
+        updateStats();
+        return;
+    }
     let text = out.value.trim() !== "" ? out.value : in1.value;
     if (!text) return;
     let lines = text.split(/\r?\n/);
@@ -329,6 +338,8 @@ function initSelects() {
     };
     populate('headCount', 0, 9);
     populate('tailCount', 0, 9);
+    populate('repeatTens', 0, 9);
+    populate('repeatOnes', 0, 9);
     populate('numPad', 1, 9);
 }
 
