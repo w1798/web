@@ -33,7 +33,9 @@ const links = [
     { id: "Divvy", category: "tool", title: "股息回本解套記", desc: "　是一套個人化的股息追蹤工具，讓您輕鬆記錄各股票的購入明細與配息歷史。只需貼入公開的配息資料，系統便自動計算每次除息日的應得股息，並支援多股票管理、快速輸入、雲端備份與資料匯出，幫您精準掌握每一筆現金流，逐步邁向解套之路。", url: "Divvy" },            
     { id: "VercountDash", category: "tool", title: "Vercount數據儀表板", desc: "　是為 Vercount 打造的視覺化儀表板，配合 JSONbin 服務能將資料存入雲端。支援多網址 PV/UV 即時監控與 30 日趨勢圖表。具備雙向雲端同步、自動緩衝更新及對比數據顯示，助您精準掌握多個專案的流量動態。", url: "VercountDash" },
     { id: "ClassDojoStats", category: "tool", title: "ClassDojo 點數統計", desc: "　專為教師打造的課堂管理工具，透過 ClassDojo 的 CSV 檔，系統能根據自訂關鍵字自動加減算出總點數。介面簡潔支援全班總覽，協助您高效掌握學生表現，是現代教室數據化管理的最佳助手。", url: "ClassDojoStats" }, 
-    { id: "blogspot", category: "tool", title: "其他電腦程式", desc: "　Charles Nextime 的程式，提供一些好用的 Windows 軟體，程式碼公開透明，不僅安全免費、無廣告干擾，更能自由使用，邀您體驗純粹、強大且不受限的數位工作流。", url: "https://nextime5.blogspot.com/" }
+    { id: "blogspot", category: "tool", title: "其他電腦程式", desc: "　Charles Nextime 的程式，提供一些好用的 Windows 軟體，程式碼公開透明，不僅安全免費、無廣告干擾，更能自由使用，邀您體驗純粹、強大且不受限的數位工作流。", url: "https://nextime5.blogspot.com/" }, 
+    
+    { id: "nextime", category: "auth", title: "戴興能", desc: "　Charles Nextime", url: "https://myxchar.github.io/web/" }
 ];
 
 let currentCategory = 'all';
@@ -46,7 +48,8 @@ const CATEGORY_CONFIG = {
     stage: { label: '階段任務', filter: (item) => item.category === 'stage' },
     doc: { label: '文件相關', filter: (item) => item.category === 'doc' },
     game: { label: '好玩遊戲', filter: (item) => item.category === 'game' },
-    tool: { label: '其他軟體', filter: (item) => item.category === 'tool' }
+    tool: { label: '其他軟體', filter: (item) => item.category === 'tool' }, 
+    auth: { label: '作者資訊', filter: (item) => item.category === 'auth' }
 };
 
 // --- 動態生成導覽列項目 ---
