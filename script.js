@@ -10,6 +10,7 @@ const links = [
     { id: "evalprompt", category: "stage", title: "評語提詞自造佳", desc: "　自訂模組，造視操作，佳句生成！提供高自由度，讓您「視覺化」自定義類別與特質，並透過簡單操作輕鬆完成評語提詞，是追求效率與流暢美學者的最佳選擇。", url: "evalprompt" },
     { id: "E-magazine", category: "stage", title: "電子校刊作品管理", desc: "　整合兩大行政流程：一是將學生作文或童詩的 Word 檔解析後，自動排版並匯出格式化文件；二是依班級名單、流水號或手動清單產生改名批次檔（.bat），支援排序模式與一鍵還原，大幅提升校刊編輯的處理效率。", url: "E-magazine" },
     { id: "GradPhotoPicker", category: "stage", title: "畢業紀念冊選片助手", desc: "　證件照、沙龍照依座號切分逐人選定，生活照拉框分組選入定案，支援 HEIC 預覽與解碼快取，進度自動保存可接續，輸出更名照片或搬移到定案目錄，照片不外傳、電腦本機操作。", url: "https://myxchar.github.io/web/GradPhotoPicker/" },
+    { id: "RenameStudio", category: "stage", title: "檔名正規工作室", desc: "　選資料夾逐檔預覽「原檔名→最後檔名」，模板變數產生正規化檔名，自訂規則管線依序套用，班級學生庫支援科任多班切換，衝突紅字擋下，確認後直接更名並可一鍵還原原檔名。所有檔案都在本機作業，不上傳。", url: "https://myxchar.github.io/web/RenameStudio/" },
     { id: "ClassCompass", category: "stage", title: "學生學籍查詢系統", desc: "　是現代化管理工具，支援 Excel 自動辨識姓名與班級座號。具備班級名冊、同名查詢與智慧搜尋，提供一鍵複製欄位、自訂字體大小與 Email 網域設定，打造高效直覺的行政作業體驗。", url: "ClassCompass" },
     { id: "URL2StickPro", category: "stage", title: "QR碼 專業標籤產生器", desc: "　本工具提供彈性的版面配置，支援圖文上下或左右並排，並內建實線、虛線及無外框等。使用者能自定 QR 碼尺寸、字體大小、行高與紙張邊距，確保排版精確無誤，適配各種規格的預切標籤紙。", url: "URL2StickPro" },
     { id: "GuardianContacts", category: "stage", title: "家長通訊錄轉換器", desc: "　專為導師設計，能將學務系統匯出的繁雜 Excel 轉化為 Google/iCloud 聯絡人格式。根據「監護人優先」原則自動標註星號與詳細備註，自動去除重複資料，確保您的手機通訊錄簡潔且資訊完整，一鍵輕鬆完成親師聯繫管道的數位化建置。", url: "GuardianContacts" },            
