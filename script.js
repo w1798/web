@@ -17,6 +17,7 @@ const links = [
     { id: "BKL2excel", category: "stage", title: "博客來書單一鍵轉", desc: "　是一款專為博客來書籍資料設計的自動化擷取工具。透過簡單的「全選、貼上、解析」三步驟，即可精準提取書名、ISBN、售價等八大核心資訊。程式支援多筆資料累加持久化儲存，並提供一鍵 Tab 格式複製，讓使用者能流暢地將批量書籍資訊匯入 Excel 進行管理。", url: "BKL2excel" },
     { id: "NameFormatter", category: "stage", title: "姓名中譯英格式轉換器", desc: "　本程式是一款專為「外文姓名中譯英」設計的格式自動化工具。使用者僅需輸入中文姓名，系統便能智慧識別姓氏與名字，並一鍵轉換為符合領務局規範的「姓,名1,名2;」格式。內建貼上、清除與複製功能，大幅提升行政處理效率與正確性。", url: "NameFormatter" },
     { id: "StudentNameStrips", category: "stage", title: "教師手冊名條產生器", desc: "　本程式是一款輕量級網頁工具，專為教師快速製作學生名條而設計。使用者只需匯入包含學生姓名、生日等資料的 Excel 檔，程式便會自動套用 Word 範本，批次產生可列印的名條排版。", url: "StudentNameStrips" },
+    { id: "GradPhotoPicker", category: "stage", title: "畢業紀念冊選片助手", desc: "　證件照、沙龍照依座號切分逐人選定，生活照拉框分組選入定案，支援 HEIC 預覽與解碼快取，進度自動保存可接續，輸出更名照片或搬移到定案目錄，照片不外傳、電腦本機操作。", url: "https://myxchar.github.io/web/GradPhotoPicker/" },
 
 
     { id: "TextLab", category: "doc", title: "多功能文字處理器", desc: "　透過累加運算邏輯，整合串接、分割、取代與重複項偵測等強大功能。極簡暗色介面搭配直覺式操作，助您瞬間完成複雜的文本清理與格式重塑。", url: "TextLab" },
@@ -33,6 +34,8 @@ const links = [
     { id: "Divvy", category: "tool", title: "股息回本解套記", desc: "　是一套個人化的股息追蹤工具，讓您輕鬆記錄各股票的購入明細與配息歷史。只需貼入公開的配息資料，系統便自動計算每次除息日的應得股息，並支援多股票管理、快速輸入、雲端備份與資料匯出，幫您精準掌握每一筆現金流，逐步邁向解套之路。", url: "Divvy" },            
     { id: "VercountDash", category: "tool", title: "Vercount數據儀表板", desc: "　是為 Vercount 打造的視覺化儀表板，配合 JSONbin 服務能將資料存入雲端。支援多網址 PV/UV 即時監控與 30 日趨勢圖表。具備雙向雲端同步、自動緩衝更新及對比數據顯示，助您精準掌握多個專案的流量動態。", url: "VercountDash" },
     { id: "ClassDojoStats", category: "tool", title: "ClassDojo 點數統計", desc: "　專為教師打造的課堂管理工具，透過 ClassDojo 的 CSV 檔，系統能根據自訂關鍵字自動加減算出總點數。介面簡潔支援全班總覽，協助您高效掌握學生表現，是現代教室數據化管理的最佳助手。", url: "ClassDojoStats" }, 
+    { id: "weather", category: "tool", title: "一週天氣預報圖", desc: "　全台 22 縣市、368 鄉鎮即時天氣與一週逐時預報，溫度、降雨、風速等八項資訊圖表加明細表同步呈現，手機底部列快速切換，免安裝、開網頁就能看，資料來自 Open-Meteo。", url: "https://myxchar.github.io/web/weather/" },
+    { id: "KtvStudio", category: "tool", title: "KTV字幕工作室", desc: "　上傳音樂或影片，逐字按鍵打節奏，自動產生卡拉OK逐字變色字幕，可匯出 ASS 字幕檔，也能直接在瀏覽器合成含字幕的 KTV 影片，支援黑底歌名模式，全部本機作業不上傳。", url: "https://myxchar.github.io/web/KtvStudio/" },
     { id: "blogspot", category: "tool", title: "其他電腦程式", desc: "　Charles Nextime 的程式，提供一些好用的 Windows 軟體，程式碼公開透明，不僅安全免費、無廣告干擾，更能自由使用，邀您體驗純粹、強大且不受限的數位工作流。", url: "https://nextime5.blogspot.com/" }, 
     
     { id: "nextime", category: "auth", title: "戴興能", desc: "　Charles Nextime", url: "https://myxchar.github.io/web/" }
