@@ -9,17 +9,18 @@ const links = [
     { id: "examboard", category: "stage", title: "數位考場看板", desc: "　這是一套整合式智慧監考系統，透過即時考試進度管理、聽力播放控制與客製化試場設定，協助監考老師精準掌控測驗節奏與秩序。", url: "examboard" },      
     { id: "evalprompt", category: "stage", title: "評語提詞自造佳", desc: "　自訂模組，造視操作，佳句生成！提供高自由度，讓您「視覺化」自定義類別與特質，並透過簡單操作輕鬆完成評語提詞，是追求效率與流暢美學者的最佳選擇。", url: "evalprompt" },
     { id: "E-magazine", category: "stage", title: "電子校刊作品管理", desc: "　整合兩大行政流程：一是將學生作文或童詩的 Word 檔解析後，自動排版並匯出格式化文件；二是依班級名單、流水號或手動清單產生改名批次檔（.bat），支援排序模式與一鍵還原，大幅提升校刊編輯的處理效率。", url: "E-magazine" },
+    { id: "GradPhotoPicker", category: "stage", title: "畢業紀念冊選片助手", desc: "　證件照、沙龍照依座號切分逐人選定，生活照拉框分組選入定案，支援 HEIC 預覽與解碼快取，進度自動保存可接續，輸出更名照片或搬移到定案目錄，照片不外傳、電腦本機操作。", url: "https://myxchar.github.io/web/GradPhotoPicker/" },
     { id: "ClassCompass", category: "stage", title: "學生學籍查詢系統", desc: "　是現代化管理工具，支援 Excel 自動辨識姓名與班級座號。具備班級名冊、同名查詢與智慧搜尋，提供一鍵複製欄位、自訂字體大小與 Email 網域設定，打造高效直覺的行政作業體驗。", url: "ClassCompass" },
     { id: "URL2StickPro", category: "stage", title: "QR碼 專業標籤產生器", desc: "　本工具提供彈性的版面配置，支援圖文上下或左右並排，並內建實線、虛線及無外框等。使用者能自定 QR 碼尺寸、字體大小、行高與紙張邊距，確保排版精確無誤，適配各種規格的預切標籤紙。", url: "URL2StickPro" },
-    { id: "SpeTeacher", category: "stage", title: "專注追蹤器", desc: "　專為教育工作者設計的數位化評估工具，協助使用者即時記錄學生的行為頻率（如分心、離座等），不僅能減少手動記錄的負擔，更可將觀察數據轉化成統計報表，是落實行為分析與優化教學策略的專業利器。", url: "SpeTeacher" },
     { id: "GuardianContacts", category: "stage", title: "家長通訊錄轉換器", desc: "　專為導師設計，能將學務系統匯出的繁雜 Excel 轉化為 Google/iCloud 聯絡人格式。根據「監護人優先」原則自動標註星號與詳細備註，自動去除重複資料，確保您的手機通訊錄簡潔且資訊完整，一鍵輕鬆完成親師聯繫管道的數位化建置。", url: "GuardianContacts" },            
     { id: "ScheduleMaster", category: "stage", title: "學年總課表", desc: "　能自動化整合多班級的 Word 格式課表，系統可讀取任課資訊，自動分類導師課與科任課。支援完全自訂的科目縮寫設定，一鍵生成清晰的「學年總課表」，大幅提升安排教學活動的效率。", url: "ScheduleMaster" },
+    { id: "SpeTeacher", category: "stage", title: "專注追蹤器", desc: "　專為教育工作者設計的數位化評估工具，協助使用者即時記錄學生的行為頻率（如分心、離座等），不僅能減少手動記錄的負擔，更可將觀察數據轉化成統計報表，是落實行為分析與優化教學策略的專業利器。", url: "SpeTeacher" },
     { id: "BKL2excel", category: "stage", title: "博客來書單一鍵轉", desc: "　是一款專為博客來書籍資料設計的自動化擷取工具。透過簡單的「全選、貼上、解析」三步驟，即可精準提取書名、ISBN、售價等八大核心資訊。程式支援多筆資料累加持久化儲存，並提供一鍵 Tab 格式複製，讓使用者能流暢地將批量書籍資訊匯入 Excel 進行管理。", url: "BKL2excel" },
     { id: "NameFormatter", category: "stage", title: "姓名中譯英格式轉換器", desc: "　本程式是一款專為「外文姓名中譯英」設計的格式自動化工具。使用者僅需輸入中文姓名，系統便能智慧識別姓氏與名字，並一鍵轉換為符合領務局規範的「姓,名1,名2;」格式。內建貼上、清除與複製功能，大幅提升行政處理效率與正確性。", url: "NameFormatter" },
     { id: "StudentNameStrips", category: "stage", title: "教師手冊名條產生器", desc: "　本程式是一款輕量級網頁工具，專為教師快速製作學生名條而設計。使用者只需匯入包含學生姓名、生日等資料的 Excel 檔，程式便會自動套用 Word 範本，批次產生可列印的名條排版。", url: "StudentNameStrips" },
-    { id: "GradPhotoPicker", category: "stage", title: "畢業紀念冊選片助手", desc: "　證件照、沙龍照依座號切分逐人選定，生活照拉框分組選入定案，支援 HEIC 預覽與解碼快取，進度自動保存可接續，輸出更名照片或搬移到定案目錄，照片不外傳、電腦本機操作。", url: "https://myxchar.github.io/web/GradPhotoPicker/" },
 
 
+    { id: "nextime", category: "doc", title: "作者", desc: "　Charles Nextime(戴興能)", url: "https://myxchar.github.io/web/" }, 
     { id: "TextLab", category: "doc", title: "多功能文字處理器", desc: "　透過累加運算邏輯，整合串接、分割、取代與重複項偵測等強大功能。極簡暗色介面搭配直覺式操作，助您瞬間完成複雜的文本清理與格式重塑。", url: "TextLab" },
     { id: "jsonEditor", category: "doc", title: "JSON編輯器", desc: "　能自動解析各種簡單的 JSON 結構檔並視覺化編修，可以資料模組化為直觀的卡片，支援動態拖拽排序與即時編輯，任何配置檔都能輕鬆修改。", url: "jsonEditor" },            
     { id: "JsonCloudGuide", category: "doc", title: "JSON雲端備份申請", desc: "　跨平台同步，數據如影隨形申請說明，透過 Upstash 與 Firebase 雲端整合方案，您可以將本地 .json 設定檔透過雲端備份至雲端，輕鬆實現多裝置間的偏好設定共用，打造無縫接軌的數位體驗。", url: "JsonCloudGuide" },
@@ -28,17 +29,16 @@ const links = [
     { id: "Sanguo-TD", category: "game", title: "三國RPG塔防", desc: "　三國武將塔防遊戲，集結魏蜀吳群四國豪傑，六大兵種（刀槍弓騎法僧）各具攻防特色。招募養成英雄，晉升突破極限，搭配專屬武器系統強化攻防屬性，解鎖武將羈絆加成。戰術佈陣運用兵種克制抵禦敵軍，挑戰三國經典戰役，在亂世中成就霸主之業。", url: "Sanguo-TD" },
     { id: "MathPKPro", category: "game", title: "數學算術 PK 大賽", desc: "　這是一款專為觸屏或平板設計的雙人數學PK網頁。支援直向或面對面視角，結合 RPG 戰鬥機制：答對可發動攻擊、連續答對（Combo）與速答能強化傷害，但每秒會自動扣血，增加競技緊張感。內建多元題型與打地鼠模式，讓數學練習變得像對戰遊戲一樣刺激！", url: "MathPKPro" },
 
-    { id: "nextime2", category: "tool", title: "網頁程式二站", desc: "　Charles Nextime 網頁程式集二站！。", url: "https://myxchar.github.io/web/" },
-    { id: "GutTracker", category: "tool", title: "順暢日記", desc: "　專為追蹤飲食與排便關聯設計。透過核心「位移對齊」分析技術，將瑣碎紀錄轉化為視覺化規律，助您精準掌握身體與飲食間的因果關係。結合現代化介面，提供最科學的個人化照護，讓守護腸道健康變得直觀且優雅。", url: "GutTracker" },            
+    { id: "KtvStudio", category: "tool", title: "KTV字幕工作室", desc: "　上傳音樂或影片，逐字按鍵打節奏，自動產生卡拉OK逐字變色字幕，可匯出 ASS 字幕檔，也能直接在瀏覽器合成含字幕的 KTV 影片，支援黑底歌名模式，全部本機作業不上傳。", url: "https://myxchar.github.io/web/KtvStudio/" },
+    { id: "weather", category: "tool", title: "一週天氣預報圖", desc: "　全台 22 縣市、368 鄉鎮即時天氣與一週逐時預報，溫度、降雨、風速等八項資訊圖表加明細表同步呈現，手機底部列快速切換，免安裝、開網頁就能看，資料來自 Open-Meteo。", url: "https://myxchar.github.io/web/weather/" },
     { id: "Dojo2Kudox", category: "tool", title: "Kudox搬家助手", desc: "　專為老師設計的無痛資料轉移工具。只需簡單複製貼上，程式便會自動解析學生名單、點數與加扣分技能，並聰明配對合適的代表圖示。一鍵生成專屬壓縮備份檔，讓您的班級從原本的 ClassDojo 中輕鬆無縫接軌 ClassKudox - 班級榮譽星！", url: "Dojo2Kudox" },            
     { id: "Divvy", category: "tool", title: "股息回本解套記", desc: "　是一套個人化的股息追蹤工具，讓您輕鬆記錄各股票的購入明細與配息歷史。只需貼入公開的配息資料，系統便自動計算每次除息日的應得股息，並支援多股票管理、快速輸入、雲端備份與資料匯出，幫您精準掌握每一筆現金流，逐步邁向解套之路。", url: "Divvy" },            
     { id: "VercountDash", category: "tool", title: "Vercount數據儀表板", desc: "　是為 Vercount 打造的視覺化儀表板，配合 JSONbin 服務能將資料存入雲端。支援多網址 PV/UV 即時監控與 30 日趨勢圖表。具備雙向雲端同步、自動緩衝更新及對比數據顯示，助您精準掌握多個專案的流量動態。", url: "VercountDash" },
     { id: "ClassDojoStats", category: "tool", title: "ClassDojo 點數統計", desc: "　專為教師打造的課堂管理工具，透過 ClassDojo 的 CSV 檔，系統能根據自訂關鍵字自動加減算出總點數。介面簡潔支援全班總覽，協助您高效掌握學生表現，是現代教室數據化管理的最佳助手。", url: "ClassDojoStats" }, 
-    { id: "weather", category: "tool", title: "一週天氣預報圖", desc: "　全台 22 縣市、368 鄉鎮即時天氣與一週逐時預報，溫度、降雨、風速等八項資訊圖表加明細表同步呈現，手機底部列快速切換，免安裝、開網頁就能看，資料來自 Open-Meteo。", url: "https://myxchar.github.io/web/weather/" },
-    { id: "KtvStudio", category: "tool", title: "KTV字幕工作室", desc: "　上傳音樂或影片，逐字按鍵打節奏，自動產生卡拉OK逐字變色字幕，可匯出 ASS 字幕檔，也能直接在瀏覽器合成含字幕的 KTV 影片，支援黑底歌名模式，全部本機作業不上傳。", url: "https://myxchar.github.io/web/KtvStudio/" },
-    { id: "blogspot", category: "tool", title: "其他電腦程式", desc: "　Charles Nextime 的程式，提供一些好用的 Windows 軟體，程式碼公開透明，不僅安全免費、無廣告干擾，更能自由使用，邀您體驗純粹、強大且不受限的數位工作流。", url: "https://nextime5.blogspot.com/" }, 
+    { id: "GutTracker", category: "tool", title: "順暢日記", desc: "　專為追蹤飲食與排便關聯設計。透過核心「位移對齊」分析技術，將瑣碎紀錄轉化為視覺化規律，助您精準掌握身體與飲食間的因果關係。結合現代化介面，提供最科學的個人化照護，讓守護腸道健康變得直觀且優雅。", url: "GutTracker" },
+    { id: "blogspot", category: "tool", title: "其他電腦程式", desc: "　Charles Nextime 的程式，提供一些好用的 Windows 軟體，程式碼公開透明，不僅安全免費、無廣告干擾，更能自由使用，邀您體驗純粹、強大且不受限的數位工作流。", url: "https://nextime5.blogspot.com/" }
     
-    { id: "nextime", category: "auth", title: "戴興能", desc: "　Charles Nextime", url: "https://myxchar.github.io/web/" }
+    
 ];
 
 let currentCategory = 'all';
@@ -51,8 +51,7 @@ const CATEGORY_CONFIG = {
     stage: { label: '階段任務', filter: (item) => item.category === 'stage' },
     doc: { label: '文件相關', filter: (item) => item.category === 'doc' },
     game: { label: '好玩遊戲', filter: (item) => item.category === 'game' },
-    tool: { label: '其他軟體', filter: (item) => item.category === 'tool' }, 
-    auth: { label: '作者資訊', filter: (item) => item.category === 'auth' }
+    tool: { label: '其他軟體', filter: (item) => item.category === 'tool' }
 };
 
 // --- 動態生成導覽列項目 ---

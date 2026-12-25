@@ -758,13 +758,11 @@ UI.startBattleUnitDrag = function(unitObj, cx, cy, el) {
 
         var last = self.dragData;
         self.dragData = null;
-        /* 暫時打開 穢土 Bug */
-        /*
+        // 穢土 Bug 防護：拖曳中單位若已死亡，直接重繪並中止（避免死者被移動/回收/合成而復活）
         if (last && last.unit && last.unit.dead) {
           self.renderBattle();
           return;
         }
-        */
         var cx3 = e.clientX || (e.changedTouches && e.changedTouches[0].clientX);
         var cy3 = e.clientY || (e.changedTouches && e.changedTouches[0].clientY);
         if (cx3 == null || !last) return;
