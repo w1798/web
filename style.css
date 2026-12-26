@@ -24,7 +24,9 @@ body {
     color: white;
     display: flex;
     flex-direction: column;
-    padding: 40px 10px;
+    padding: 24px 10px;
+    overflow-y: auto;
+    scrollbar-width: none;
     position: fixed;
     height: 100vh;
     box-sizing: border-box;
@@ -33,12 +35,12 @@ body {
 }
 
 .nav-item {
-    padding: 15px 10px;
-    margin-bottom: 12px;
+    padding: 10px 8px;
+    margin-bottom: 8px;
     border-radius: 10px;
     cursor: pointer;
     transition: all 0.2s ease;
-    font-size: 1.25rem;
+    font-size: 1.1rem;
     font-weight: 600;
     text-align: center;
 }
@@ -268,7 +270,8 @@ header {
     body { flex-direction: column; }
     
     /* 側邊欄改為橫向捲動選單，並在手機版固定於頂部 */
-    .sidebar { 
+    .sidebar {
+        display: none;
         width: 100%; 
         height: auto; 
         position: sticky; 
@@ -278,18 +281,19 @@ header {
         border-bottom: 1px solid rgba(255,255,255,0.1); 
         overflow: hidden;
         z-index: 1001;
-        background: rgba(102, 126, 234, 0.95);
-        backdrop-filter: blur(15px);
+        background: rgb(102, 126, 234);
     }
     
     .nav-group { 
         display: flex; 
         overflow-x: auto; 
         gap: 8px; 
-        -webkit-overflow-scrolling: touch; 
-        padding: 5px 20px; 
-        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+        padding: 5px 20px;
         scroll-padding: 0 20px;
+        touch-action: pan-x;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
     }
     
     .nav-item { 
@@ -309,7 +313,7 @@ header {
         gap: 15px; 
         padding: 15px 10px;
         text-align: center;
-        top: 55px; /* 剛好接在 .sidebar 下方 */
+        top: 0;
     }
 
     .main-title { font-size: 1.3rem; width: 100%; }
@@ -383,4 +387,21 @@ header {
 
 @media (max-width: 850px) {
     #backToTop { bottom: 70px; right: 15px; width: 40px; height: 40px; }
+}
+
+#cat-open-btn, #cat-sheet, #cat-sheet-mask { display: none; }
+@media (max-width: 850px) {
+    #cat-open-btn { display: inline-block; -webkit-tap-highlight-color: transparent; }
+    #cat-open-btn:active { background: rgba(255,255,255,0.45); }
+    .nav-group { flex: 1 1 auto; min-width: 0; }
+    #cat-sheet-mask { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 2000; }
+    #cat-sheet-mask.open { display: block; }
+    #cat-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2001; background: #fff; color: #333; border-radius: 18px 18px 0 0; padding: 16px 16px 28px; max-height: 82vh; overflow-y: auto; box-sizing: border-box; transform: translateY(105%); transition: transform 0.22s ease-out; }
+    #cat-sheet.open { display: block; transform: translateY(0); }
+    #cat-sheet-title { font-size: 1.1rem; font-weight: bold; text-align: center; margin-bottom: 14px; }
+    #cat-sheet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .cat-sheet-item { background: #eef1ff; border-radius: 12px; padding: 16px 4px; text-align: center; font-size: 1rem; -webkit-tap-highlight-color: transparent; }
+    .cat-sheet-item:active { background: #d6ddff; }
+    .cat-sheet-item.active { background: #667eea; color: #fff; font-weight: bold; }
+    .cat-sheet-item .n { display: block; font-size: 0.8rem; opacity: 0.75; margin-top: 4px; }
 }

@@ -9,11 +9,11 @@
     
 <script>
     document.documentElement.style.visibility = 'hidden';
-    const APP_VER = "1.0.2";
+    const APP_VER = "1.0.3";
     const APP_ROOT = 1;
 </script>
 
-<script src="loader_engine.js?ver=1.0.2"></script>
+<script src="loader_engine.js?ver=1.0.3"></script>
 
 </head>
 <body>
@@ -28,10 +28,11 @@
         <header>
             <a href="https://nextime5.blogspot.com" target="_blank" class="main-title">Charles Nextime 網頁程式集</a>
             <div class="toolbar">
-                <button class="view-btn" onclick="scrollToComments()" style="border-color: #00b894; color: #fff894;">留言</button>
                 <button id="btn-detail" class="view-btn" onclick="changeView('detail', this)">詳細</button>
                 <button id="btn-simple" class="view-btn active" onclick="changeView('simple', this)">精簡</button>
                 <button class="view-btn" onclick="resetAllData()" style="border-color: #ff7675; color: #ffbcbc;">重置</button>
+                <button class="view-btn" onclick="scrollToComments()" style="border-color: #00b894; color: #fff894;">留言</button>
+                <button id="cat-open-btn" class="view-btn" onclick="toggleCatSheet(true)">分類 ▾</button>
             </div>
         </header>
         <div id="link-container" class="simple-view"></div>
@@ -64,5 +65,7 @@
         </svg>
     </button>
 
+<div id="cat-sheet-mask" onclick="toggleCatSheet(false)"></div>
+<div id="cat-sheet"><div id="cat-sheet-title">選擇分類</div><div id="cat-sheet-grid"></div></div>
 </body>
 </html>

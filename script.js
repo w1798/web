@@ -62,7 +62,7 @@ function renderSidebar() {
 
     navGroup.innerHTML = Object.keys(CATEGORY_CONFIG).map(key => {
         const isActive = currentCategory === key ? 'active' : '';
-        return `<div id="nav-${key}" class="nav-item ${isActive}" onmouseenter="filterLinks('${key}', this)">${CATEGORY_CONFIG[key].label}</div>`;
+        return `<div id="nav-${key}" class="nav-item ${isActive}" onclick="filterLinks('${key}', this)">${CATEGORY_CONFIG[key].label}</div>`;
     }).join('');
 }
 
@@ -218,11 +218,12 @@ function filterLinks(category, element) {
     renderLinks();
     
     // --- 新增：自動捲動至置中 ---
-    element.scrollIntoView({
-        behavior: 'smooth', // 平滑捲動
-        inline: 'center',   // 水平方向對齊中間
-        block: 'nearest'    // 垂直方向保持不動
-    });
+    element.scrollIntoView({ behavior: 'auto', inline: 'center', block: 'nearest' });
+    const lc = document.getElementById('link-container');
+    if (lc && window.innerWidth <= 850) {
+        lc.style.setProperty('--slide-x', (window.__catDir || 1) > 0 ? '24px' : '-24px');
+        lc.classList.remove('cat-slide'); void lc.offsetWidth; lc.classList.add('cat-slide');
+    }
 
     // --- 新增：點選後自動回頂端 ---
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -244,7 +245,7 @@ window.addEventListener('touchend', e => {
     const dy = touchEndY - touchStartY;
 
     // 門檻：水平滑動距離 > 80px，且水平位移顯著大於垂直位移（防誤觸捲動）
-    if (Math.abs(dx) > 80 && Math.abs(dx) > Math.abs(dy)) {
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
         if (dx < 0) {
             navigateCategory(1); // 向右滑 -> 前一個 (左邊) 
         } else {
@@ -254,6 +255,7 @@ window.addEventListener('touchend', e => {
 }, { passive: true });
 
 function navigateCategory(direction) {
+    window.__catDir = direction;
     if (window.innerWidth > 850) return; // 僅限手機版
     const cats = ['all', 'fav', 'daily', 'stage', 'doc', 'game', 'tool'];
     let currentIdx = cats.indexOf(currentCategory);
@@ -400,4 +402,27 @@ if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initApp);
 } else {
     initApp();
+}
+
+function toggleCatSheet(open) {
+    const sheet = document.getElementById('cat-sheet');
+    const mask = document.getElementById('cat-sheet-mask');
+    if (!sheet || !mask) return;
+    if (open) {
+        const favs = JSON.parse(localStorage.getItem('my_favorites') || '[]');
+        document.getElementById('cat-sheet-grid').innerHTML = Object.keys(CATEGORY_CONFIG).map(key => {
+            const n = links.filter(item => CATEGORY_CONFIG[key].filter(item, favs)).length;
+            return `<div class="cat-sheet-item ${currentCategory === key ? 'active' : ''}" onclick="pickCat('${key}')">${CATEGORY_CONFIG[key].label}<span class="n">${n} 個</span></div>`;
+        }).join('');
+        sheet.style.display = 'block';
+        requestAnimationFrame(() => { sheet.classList.add('open'); mask.classList.add('open'); });
+    } else {
+        sheet.classList.remove('open'); mask.classList.remove('open');
+        setTimeout(() => { sheet.style.display = 'none'; }, 230);
+    }
+}
+function pickCat(key) {
+    toggleCatSheet(false);
+    const el = document.getElementById('nav-' + key);
+    if (el) filterLinks(key, el);
 }
