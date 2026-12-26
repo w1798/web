@@ -525,7 +525,7 @@ function renderSidebar() {
 
     navGroup.innerHTML = Object.keys(CATEGORY_CONFIG).map(key => {
         const isActive = currentCategory === key ? 'active' : '';
-        return `<div id="nav-${key}" class="nav-item ${isActive}" onclick="filterLinks('${key}', this)">${CATEGORY_CONFIG[key].label}</div>`;
+        return `<div id="nav-${key}" class="nav-item ${isActive}" onmouseenter="if(window.innerWidth>850)filterLinks('${key}', this)" onclick="filterLinks('${key}', this)">${CATEGORY_CONFIG[key].label}</div>`;
     }).join('');
 }
 
