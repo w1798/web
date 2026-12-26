@@ -30,7 +30,7 @@ const links = [
     { id: "Sanguo-TD", category: "game", title: "三國RPG塔防", desc: "　三國武將塔防遊戲，集結魏蜀吳群四國豪傑，六大兵種（刀槍弓騎法僧）各具攻防特色。招募養成英雄，晉升突破極限，搭配專屬武器系統強化攻防屬性，解鎖武將羈絆加成。戰術佈陣運用兵種克制抵禦敵軍，挑戰三國經典戰役，在亂世中成就霸主之業。", url: "Sanguo-TD" },
     { id: "MathPKPro", category: "game", title: "數學算術 PK 大賽", desc: "　這是一款專為觸屏或平板設計的雙人數學PK網頁。支援直向或面對面視角，結合 RPG 戰鬥機制：答對可發動攻擊、連續答對（Combo）與速答能強化傷害，但每秒會自動扣血，增加競技緊張感。內建多元題型與打地鼠模式，讓數學練習變得像對戰遊戲一樣刺激！", url: "MathPKPro" },
 
-    { id: "weather", category: "tool", title: "一週天氣預報圖", desc: "　全台 22 縣市、368 鄉鎮即時天氣與一週逐時預報，溫度、降雨、風速等八項資訊圖表加明細表同步呈現，手機底部列快速切換，免安裝、開網頁就能看，資料來自 Open-Meteo。", url: "https://myxchar.github.io/web/weather/" },
+    { id: "WeatherChart", category: "tool", title: "一週天氣預報圖", desc: "　全台 22 縣市、368 鄉鎮即時天氣與一週逐時預報，溫度、降雨、風速等八項資訊圖表加明細表同步呈現，手機底部列快速切換，免安裝、開網頁就能看，資料來自 Open-Meteo。", url: "https://myxchar.github.io/web/WeatherChart/" },
     { id: "Dojo2Kudox", category: "tool", title: "Kudox搬家助手", desc: "　專為老師設計的無痛資料轉移工具。只需簡單複製貼上，程式便會自動解析學生名單、點數與加扣分技能，並聰明配對合適的代表圖示。一鍵生成專屬壓縮備份檔，讓您的班級從原本的 ClassDojo 中輕鬆無縫接軌 ClassKudox - 班級榮譽星！", url: "Dojo2Kudox" },            
     { id: "Divvy", category: "tool", title: "股息回本解套記", desc: "　是一套個人化的股息追蹤工具，讓您輕鬆記錄各股票的購入明細與配息歷史。只需貼入公開的配息資料，系統便自動計算每次除息日的應得股息，並支援多股票管理、快速輸入、雲端備份與資料匯出，幫您精準掌握每一筆現金流，逐步邁向解套之路。", url: "Divvy" },            
     { id: "VercountDash", category: "tool", title: "Vercount數據儀表板", desc: "　是為 Vercount 打造的視覺化儀表板，配合 JSONbin 服務能將資料存入雲端。支援多網址 PV/UV 即時監控與 30 日趨勢圖表。具備雙向雲端同步、自動緩衝更新及對比數據顯示，助您精準掌握多個專案的流量動態。", url: "VercountDash" },
