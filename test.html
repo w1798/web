@@ -402,10 +402,29 @@ header {
 @media (max-width: 850px) {
     #backToTop { bottom: 70px; right: 15px; width: 40px; height: 40px; }
 }
+
+#cat-open-btn, #cat-sheet, #cat-sheet-mask { display: none; }
+@media (max-width: 850px) {
+    .sidebar { display: flex; align-items: center; gap: 8px; }
+    #cat-open-btn { display: block; flex: 0 0 auto; background: rgba(255,255,255,0.25); color: #fff; border: 1px solid rgba(255,255,255,0.5); border-radius: 999px; padding: 8px 14px; font-size: 1rem; -webkit-tap-highlight-color: transparent; }
+    #cat-open-btn:active { background: rgba(255,255,255,0.45); }
+    .nav-group { flex: 1 1 auto; min-width: 0; }
+    #cat-sheet-mask { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 2000; }
+    #cat-sheet-mask.open { display: block; }
+    #cat-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2001; background: #fff; color: #333; border-radius: 18px 18px 0 0; padding: 16px 16px 28px; transform: translateY(105%); transition: transform 0.22s ease-out; }
+    #cat-sheet.open { display: block; transform: translateY(0); }
+    #cat-sheet-title { font-size: 1.1rem; font-weight: bold; text-align: center; margin-bottom: 14px; }
+    #cat-sheet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .cat-sheet-item { background: #eef1ff; border-radius: 12px; padding: 16px 4px; text-align: center; font-size: 1rem; -webkit-tap-highlight-color: transparent; }
+    .cat-sheet-item:active { background: #d6ddff; }
+    .cat-sheet-item.active { background: #667eea; color: #fff; font-weight: bold; }
+    .cat-sheet-item .n { display: block; font-size: 0.8rem; opacity: 0.75; margin-top: 4px; }
+}
 </style></head>
 <body>
 
     <aside class="sidebar">
+        <button id="cat-open-btn" onclick="toggleCatSheet(true)">分類 ▾</button>
         <div id="nav-group" class="nav-group">
             <!-- 由 script.js 動態生成分類項目 -->
         </div>
@@ -437,6 +456,8 @@ header {
         </svg>
     </button>
 
+<div id="cat-sheet-mask" onclick="toggleCatSheet(false)"></div>
+<div id="cat-sheet"><div id="cat-sheet-title">選擇分類</div><div id="cat-sheet-grid"></div></div>
 <script>const links = [
     { id: "ClassKudox", category: "daily", title: "班級榮譽星", desc: "　是一套專為教師設計的現代化班級點數管理系統。老師可輕鬆記錄學生的優良行為與待改進事項，支援多班級管理、行為項目自訂、報表 CSV 匯出，讓教學管理更有效率，讓每位學生的努力都被看見。", url: "ClassKudox" },
     { id: "homework", category: "daily", title: "作業動態曆", desc: "　解放雙手的智慧作業排程助手，採「智慧動態推移」技術，讓相同作業自動遞延、精準避開假日。結合直覺的視覺化編輯與全面客製化風格，讓功課管理告別壓力，轉化為一場極簡高效的視覺享受。", url: "homework" },
@@ -841,6 +862,29 @@ if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initApp);
 } else {
     initApp();
+}
+
+function toggleCatSheet(open) {
+    const sheet = document.getElementById('cat-sheet');
+    const mask = document.getElementById('cat-sheet-mask');
+    if (!sheet || !mask) return;
+    if (open) {
+        const favs = JSON.parse(localStorage.getItem('my_favorites') || '[]');
+        document.getElementById('cat-sheet-grid').innerHTML = Object.keys(CATEGORY_CONFIG).map(key => {
+            const n = links.filter(item => CATEGORY_CONFIG[key].filter(item, favs)).length;
+            return `<div class="cat-sheet-item ${currentCategory === key ? 'active' : ''}" onclick="pickCat('${key}')">${CATEGORY_CONFIG[key].label}<span class="n">${n} 個</span></div>`;
+        }).join('');
+        sheet.style.display = 'block';
+        requestAnimationFrame(() => { sheet.classList.add('open'); mask.classList.add('open'); });
+    } else {
+        sheet.classList.remove('open'); mask.classList.remove('open');
+        setTimeout(() => { sheet.style.display = 'none'; }, 230);
+    }
+}
+function pickCat(key) {
+    toggleCatSheet(false);
+    const el = document.getElementById('nav-' + key);
+    if (el) filterLinks(key, el);
 }
 </script></body>
 </html>
