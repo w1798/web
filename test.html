@@ -408,7 +408,7 @@ header {
 #cat-open-btn, #cat-sheet, #cat-sheet-mask { display: none; }
 @media (max-width: 850px) {
     .sidebar { display: flex; align-items: center; gap: 8px; }
-    #cat-open-btn { display: block; flex: 0 0 auto; background: rgba(255,255,255,0.25); color: #fff; border: 1px solid rgba(255,255,255,0.5); border-radius: 999px; padding: 8px 14px; font-size: 1rem; -webkit-tap-highlight-color: transparent; }
+    #cat-open-btn { display: inline-block; -webkit-tap-highlight-color: transparent; }
     #cat-open-btn:active { background: rgba(255,255,255,0.45); }
     .nav-group { flex: 1 1 auto; min-width: 0; }
     #cat-sheet-mask { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 2000; }
@@ -426,7 +426,6 @@ header {
 <body>
 
     <aside class="sidebar">
-        <button id="cat-open-btn" onclick="toggleCatSheet(true)">分類 ▾</button>
         <div id="nav-group" class="nav-group">
             <!-- 由 script.js 動態生成分類項目 -->
         </div>
@@ -436,6 +435,7 @@ header {
         <header>
             <a href="https://nextime5.blogspot.com" target="_blank" class="main-title">Charles Nextime 網頁程式集</a>
             <div class="toolbar">
+                <button id="cat-open-btn" class="view-btn" onclick="toggleCatSheet(true)">分類 ▾</button>
                 <button class="view-btn" onclick="scrollToComments()" style="border-color: #00b894; color: #fff894;">留言</button>
                 <button id="btn-detail" class="view-btn" onclick="changeView('detail', this)">詳細</button>
                 <button id="btn-simple" class="view-btn active" onclick="changeView('simple', this)">精簡</button>
