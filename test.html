@@ -455,6 +455,12 @@ header {
   .recent-chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .recent-chip{text-align:center}
 }
+
+@media (min-width:851px){
+  .recent-chips{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+  .recent-chip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+  .card h2 .title-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:inline-block;max-width:calc(100% - 30px);vertical-align:bottom}
+}
 </style></head>
 <body>
 
@@ -539,7 +545,7 @@ header {
 let currentCategory = 'all';
 let searchKeyword = '';
 function onSearch(v){ searchKeyword = v.trim().toLowerCase(); renderLinks(); }
-function recordRecent(id){ let r=JSON.parse(localStorage.getItem('recent_used')||'[]'); r=r.filter(x=>x!==id); r.unshift(id); localStorage.setItem('recent_used',JSON.stringify(r.slice(0,8))); }
+function recordRecent(id){ let r=JSON.parse(localStorage.getItem('recent_used')||'[]'); r=r.filter(x=>x!==id); r.unshift(id); localStorage.setItem('recent_used',JSON.stringify(r.slice(0,12))); }
 
 // --- 分類配置：集中管理文字與顯示順序 ---
 const CATEGORY_CONFIG = {
@@ -633,7 +639,7 @@ function renderLinks() {
                     <span class="heart-icon ${isFav ? 'is-fav' : ''}" onclick="toggleFavorite(event, '${item.id}')">${isFav ? '❤️' : '♡'}</span>
                     <span class="title-text">${item.title}</span>
                 </h2>
-                <p>${item.desc}</p>
+                <p><b>${item.title}</b><br>${item.desc}</p>
                 <div class="card-stats">使用：<b id="count-${item.id}">...</b> 次</div>
             </a>
         `;
