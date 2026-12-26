@@ -449,6 +449,12 @@ header {
   #search-box{background:rgba(30,30,46,.95);color:#e8e8f0;border-color:rgba(255,255,255,.25)}
   .recent-chip{background:rgba(30,30,46,.95);color:#e8e8f0}
 }
+
+#recent-row{margin-bottom:14px}
+@media (max-width:850px){
+  .recent-chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .recent-chip{text-align:center}
+}
 </style></head>
 <body>
 
@@ -585,12 +591,16 @@ function renderLinks() {
         currentCategory === 'fav' ? links.filter(i => favorites.includes(i.id)) :
         links.filter(i => i.category === currentCategory)
     );
-    if (searchKeyword) filteredData = filteredData.filter(i => (i.title+i.desc+i.id).toLowerCase().includes(searchKeyword));
+    if (searchKeyword) {
+        const curCat = currentCategory;
+        filteredData = links.filter(i => (i.title+i.desc+i.id).toLowerCase().includes(searchKeyword));
+        filteredData.sort((a,b)=>((b.category===curCat)-(a.category===curCat)));
+    }
 
     // 排序與 Class 邏輯保持不變...
     const catOrder = ['daily', 'stage', 'app', 'doc', 'game', 'tool'];
     filteredData.sort((a, b) => {
-        if (currentCategory === 'all') {
+        if (currentCategory === 'all' && !searchKeyword) {
             const d = catOrder.indexOf(a.category) - catOrder.indexOf(b.category);
             if (d !== 0) return d;
         }
@@ -706,6 +716,7 @@ async function fetchStats(dataList) {
 
 function filterLinks(category, element) {
     if (currentCategory === category) return;
+    searchKeyword=''; const sb=document.getElementById('search-box'); if(sb) sb.value='';
     document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
     element.classList.add('active');
     currentCategory = category;
@@ -936,7 +947,8 @@ function renderRecent(){
     const ids=JSON.parse(localStorage.getItem('recent_used')||'[]');
     const items=ids.map(id=>links.find(l=>l.id===id)).filter(Boolean);
     if(!items.length){row.innerHTML='';return;}
-    row.innerHTML='<div class="recent-title">最近使用</div><div class="recent-chips">'+items.map(i=>{const u=i.url.startsWith('http')?i.url:'https://w1798.github.io/web/'+i.url;return `<a class="recent-chip cat-${i.category}" href="${u}" target="_blank" onclick="recordRecent('${i.id}')">${i.title}</a>`;}).join('')+'</div>';
+    const open=window.__recentOpen;
+    row.innerHTML='<div class="recent-title" onclick="window.__recentOpen=!window.__recentOpen;renderRecent()" style="cursor:pointer">最近使用 '+(open?'▾':'▸')+'</div>'+(open?'<div class="recent-chips">':'<div class="recent-chips" style="display:none">')+items.map(i=>{const u=i.url.startsWith('http')?i.url:'https://w1798.github.io/web/'+i.url;return `<a class="recent-chip cat-${i.category}" href="${u}" target="_blank" onclick="recordRecent('${i.id}')">${i.title}</a>`;}).join('')+'</div>';
 }
 </script></body>
 </html>
