@@ -413,7 +413,7 @@ header {
     .nav-group { flex: 1 1 auto; min-width: 0; }
     #cat-sheet-mask { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 2000; }
     #cat-sheet-mask.open { display: block; }
-    #cat-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2001; background: #fff; color: #333; border-radius: 18px 18px 0 0; padding: 16px 16px 28px; transform: translateY(105%); transition: transform 0.22s ease-out; }
+    #cat-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2001; background: #fff; color: #333; border-radius: 18px 18px 0 0; padding: 16px 16px 28px; max-height: 82vh; overflow-y: auto; box-sizing: border-box; transform: translateY(105%); transition: transform 0.22s ease-out; }
     #cat-sheet.open { display: block; transform: translateY(0); }
     #cat-sheet-title { font-size: 1.1rem; font-weight: bold; text-align: center; margin-bottom: 14px; }
     #cat-sheet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
