@@ -674,9 +674,10 @@ function filterLinks(category, element) {
     element.classList.add('active');
     currentCategory = category;
     
-    // 我的最愛與全部彙整預設使用精簡模式
-    const useSimple = (category === 'all' || category === 'fav');
-    changeView(useSimple ? 'simple' : 'detail', document.getElementById(useSimple ? 'btn-simple' : 'btn-detail'));
+    // 各分類記住使用者選的精簡/詳細；沒記過時全部彙整與我的最愛預設精簡、其餘詳細
+    const savedViews = JSON.parse(localStorage.getItem('category_views') || '{}');
+    const mode = savedViews[category] || ((category === 'all' || category === 'fav') ? 'simple' : 'detail');
+    changeView(mode, document.getElementById(mode === 'simple' ? 'btn-simple' : 'btn-detail'));
     
     renderLinks();
     
@@ -784,6 +785,9 @@ function updateSidebarCounts() {
 }
 
 function changeView(mode, element) {
+    const savedViews = JSON.parse(localStorage.getItem('category_views') || '{}');
+    savedViews[currentCategory] = mode;
+    localStorage.setItem('category_views', JSON.stringify(savedViews));
     const container = document.getElementById('link-container');
     document.querySelectorAll('.view-btn').forEach(el => el.classList.remove('active'));
     element.classList.add('active');
