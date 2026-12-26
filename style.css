@@ -59,6 +59,18 @@ body {
     font-weight: normal;
 }
 
+.card.cat-daily { border-left: 5px solid #e74c3c; }
+.card.cat-daily h2 { color: #c0392b; }
+.card.cat-stage { border-left: 5px solid #0984e3; }
+.card.cat-stage h2 { color: #0652a8; }
+.card.cat-app { border-left: 5px solid #f39c12; }
+.card.cat-app h2 { color: #d35400; }
+.card.cat-doc { border-left: 5px solid #00b8a9; }
+.card.cat-doc h2 { color: #00796b; }
+.card.cat-game { border-left: 5px solid #8e44ad; }
+.card.cat-game h2 { color: #6c3483; }
+.card.cat-tool { border-left: 5px solid #e84393; }
+.card.cat-tool h2 { color: #c2185b; }
 /* --- 右側內容區 --- */
 .main-container {
     flex: 1;
@@ -93,17 +105,7 @@ header {
     font-weight: bold;
 }
 
-.card.cat-daily { border-left: 5px solid #ff7675; }
-.card.cat-milestone { border-left: 5px solid #74b9ff; }
-.card.cat-doc { border-left: 5px solid #fab1a0; }
-.card.cat-game { border-left: 5px solid #a29bfe; }
-.card.cat-tool { border-left: 5px solid #55efc4; }
 
-.card.cat-daily h2 { color: #d63031; }
-.card.cat-milestone h2 { color: #0984e3; }
-.card.cat-doc h2 { color: #e17055; }
-.card.cat-game h2 { color: #6c5ce7; }
-.card.cat-tool h2 { color: #00b894; }
 
 
 .toolbar { display: flex; gap: 10px; }
