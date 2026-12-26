@@ -287,7 +287,8 @@ header {
     body { flex-direction: column; }
     
     /* 側邊欄改為橫向捲動選單，並在手機版固定於頂部 */
-    .sidebar { 
+    .sidebar {
+        display: none;
         width: 100%; 
         height: auto; 
         position: sticky; 
@@ -329,7 +330,7 @@ header {
         gap: 15px; 
         padding: 15px 10px;
         text-align: center;
-        top: 55px; /* 剛好接在 .sidebar 下方 */
+        top: 0;
     }
 
     .main-title { font-size: 1.3rem; width: 100%; }
@@ -435,11 +436,11 @@ header {
         <header>
             <a href="https://nextime5.blogspot.com" target="_blank" class="main-title">Charles Nextime 網頁程式集</a>
             <div class="toolbar">
-                <button id="cat-open-btn" class="view-btn" onclick="toggleCatSheet(true)">分類 ▾</button>
-                <button class="view-btn" onclick="scrollToComments()" style="border-color: #00b894; color: #fff894;">留言</button>
                 <button id="btn-detail" class="view-btn" onclick="changeView('detail', this)">詳細</button>
                 <button id="btn-simple" class="view-btn active" onclick="changeView('simple', this)">精簡</button>
                 <button class="view-btn" onclick="resetAllData()" style="border-color: #ff7675; color: #ffbcbc;">重置</button>
+                <button class="view-btn" onclick="scrollToComments()" style="border-color: #00b894; color: #fff894;">留言</button>
+                <button id="cat-open-btn" class="view-btn" onclick="toggleCatSheet(true)">分類 ▾</button>
             </div>
         </header>
         <div id="link-container" class="simple-view"></div>
