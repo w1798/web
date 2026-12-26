@@ -561,7 +561,12 @@ function renderLinks() {
     );
 
     // 排序與 Class 邏輯保持不變...
+    const catOrder = ['daily', 'stage', 'app', 'doc', 'game', 'tool'];
     filteredData.sort((a, b) => {
+        if (currentCategory === 'all') {
+            const d = catOrder.indexOf(a.category) - catOrder.indexOf(b.category);
+            if (d !== 0) return d;
+        }
         const aFav = favorites.includes(a.id);
         const bFav = favorites.includes(b.id);
         if (aFav && !bFav) return -1;
