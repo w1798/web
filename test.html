@@ -461,6 +461,11 @@ header {
   .recent-chip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
   .card h2 .title-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:inline-block;max-width:calc(100% - 30px);vertical-align:bottom}
 }
+
+.recent-collapsed{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.recent-collapsed .recent-title{margin-bottom:0}
+.recent-preview{display:flex;gap:8px;flex-wrap:wrap}
+.recent-preview .recent-chip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}
 </style></head>
 <body>
 
@@ -957,7 +962,13 @@ function renderRecent(){
     const items=ids.map(id=>links.find(l=>l.id===id)).filter(Boolean);
     if(!items.length){row.innerHTML='';return;}
     const open=localStorage.getItem('recent_open')==='1';
-    row.innerHTML='<div class="recent-title" onclick="toggleRecent()" style="cursor:pointer">最近使用 '+(open?'▾':'▸')+'</div>'+(open?'<div class="recent-chips">':'<div class="recent-chips" style="display:none">')+items.map(i=>{const u=i.url.startsWith('http')?i.url:'https://w1798.github.io/web/'+i.url;return `<a class="recent-chip cat-${i.category}" href="${u}" target="_blank" onclick="recordRecent('${i.id}')">${i.title}</a>`;}).join('')+'</div>';
+    const chip=i=>{const u=i.url.startsWith('http')?i.url:'https://w1798.github.io/web/'+i.url;return `<a class="recent-chip cat-${i.category}" href="${u}" target="_blank" onclick="recordRecent('${i.id}')">${i.title}</a>`;};
+    if(open){
+        row.innerHTML='<div class="recent-title" onclick="toggleRecent()" style="cursor:pointer">最近使用 ▾</div><div class="recent-chips">'+items.map(chip).join('')+'</div>';
+    }else{
+        const n=window.innerWidth>850?5:1;
+        row.innerHTML='<div class="recent-collapsed"><span class="recent-title" onclick="toggleRecent()" style="cursor:pointer">最近使用 ▸</span><span class="recent-preview">'+items.slice(0,n).map(chip).join('')+'</span></div>';
+    }
 }
 
 function toggleRecent(){localStorage.setItem('recent_open',localStorage.getItem('recent_open')==='1'?'0':'1');renderRecent();}
