@@ -832,6 +832,7 @@ function updateSidebarCounts() {
             let count = 0;
             if (cat === 'all') count = links.length;
             else if (cat === 'fav') count = validFavorites.length;
+            else if (cat === 'fresh') count = Math.min(10, links.filter(l => l.added).length);
             else count = links.filter(l => l.category === cat).length;
             
             el.innerText = `${CATEGORY_CONFIG[cat].label}(${count})`;
