@@ -3,7 +3,8 @@ const links = [
     { id: "homework", category: "daily", title: "作業動態曆", desc: "　解放雙手的智慧作業排程助手，採「智慧動態推移」技術，讓相同作業自動遞延、精準避開假日。結合直覺的視覺化編輯與全面客製化風格，讓功課管理告別壓力，轉化為一場極簡高效的視覺享受。", url: "homework" },
     { id: "markit", category: "daily", title: "清點小幫手", desc: "　快速清點作業與任務，簡化繁瑣流程透，過即時數據與視覺化介面。能精確掌握每位學生的學習動態，大幅減輕繁瑣的班級經營負擔，將寶貴的教學時間與心力，更專注地回歸到教育本質與學生關懷上。", url: "markit" },
     { id: "ClassSeatPlanner", category: "daily", title: "排座智慧家", desc: "　是一款專為導師設計的智慧化座位管理系統。它突破傳統手寫限制，提供自定義「禁用區域」與一鍵「隨機編排」。系統核心具備「十字」與「九宮格」衝突避讓演算法，能精準確保特定學生不相鄰。透過直觀的拖拽操作與即時位子標記功能，讓複雜的座位調整變得迅速且公平，是優化課堂秩序、提升行政效率的最佳數位幫手。", url: "ClassSeatPlanner" }, 
-    { id: "Chiefly", category: "daily", title: "各司其職 ", desc: "　是高效班級職務分配系統，支援多工作表、智慧隨機分配與直覺拖放。具備單/多選模式、高度客製排版與字體，並透過 GZIP 壓縮技術實現檔案級備份，助您輕鬆管理班級領導分配。", url: "Chiefly" }, 
+    { id: "Chiefly", category: "daily", title: "各司其職 ", desc: "　是高效班級職務分配系統，支援多工作表、智慧隨機分配與直覺拖放。具備單/多選模式、高度客製排版與字體，並透過 GZIP 壓縮技術實現檔案級備份，助您輕鬆管理班級領導分配。", url: "Chiefly" },
+    { id: "ChalkLayer", added: "2026-12-27", category: "daily", title: "圖層筆 ChalkLayer", desc: "　Windows 桌面書寫程式（需下載執行，非網頁版）：透明書寫層蓋在電子書／PPT／PDF 上，用大觸屏或滑鼠書寫標註，切換操作模式即可翻頁；筆跡分頁、圖形工具、三種橡皮擦、匯出 PNG，免安裝單檔 exe，原始碼公開。", url: "https://github.com/w1798/ChalkLayer/releases/latest" },
 
     { id: "examboard", category: "stage", title: "數位考場看板", desc: "　這是一套整合式智慧監考系統，透過即時考試進度管理、聽力播放控制與客製化試場設定，協助監考老師精準掌控測驗節奏與秩序。", url: "examboard" },      
     { id: "evalprompt", category: "stage", title: "評語提詞自造佳", desc: "　自訂模組，造視操作，佳句生成！提供高自由度，讓您「視覺化」自定義類別與特質，並透過簡單操作輕鬆完成評語提詞，是追求效率與流暢美學者的最佳選擇。", url: "evalprompt" },
@@ -36,6 +37,7 @@ const links = [
     { id: "VercountDash", category: "tool", title: "Vercount數據儀表板", desc: "　是為 Vercount 打造的視覺化儀表板，配合 JSONbin 服務能將資料存入雲端。支援多網址 PV/UV 即時監控與 30 日趨勢圖表。具備雙向雲端同步、自動緩衝更新及對比數據顯示，助您精準掌握多個專案的流量動態。", url: "VercountDash" },
     { id: "ClassDojoStats", category: "tool", title: "ClassDojo 點數統計", desc: "　專為教師打造的課堂管理工具，透過 ClassDojo 的 CSV 檔，系統能根據自訂關鍵字自動加減算出總點數。介面簡潔支援全班總覽，協助您高效掌握學生表現，是現代教室數據化管理的最佳助手。", url: "ClassDojoStats" }, 
     { id: "GutTracker", category: "tool", title: "順暢日記", desc: "　專為追蹤飲食與排便關聯設計。透過核心「位移對齊」分析技術，將瑣碎紀錄轉化為視覺化規律，助您精準掌握身體與飲食間的因果關係。結合現代化介面，提供最科學的個人化照護，讓守護腸道健康變得直觀且優雅。", url: "GutTracker" },
+    { id: "UniversalSoftwareBootstrap", added: "2026-12-24", category: "tool", title: "萬用軟體前導程式 USB", desc: "　Windows 軟體可攜化前導程式（Universal Software Bootstrap）：自動處理登錄檔備份還原、檔案同步與目錄連結，讓軟體放在非系統碟也能帶著個人設定走，系統還原後免重裝、免重設，關閉後自動收回資料、不在主機留下痕跡。", url: "https://github.com/w1798/Universal-Software-Bootstrap" },
     { id: "blogspot", category: "tool", title: "其他電腦程式", desc: "　Charles Nextime 的程式，提供一些好用的 Windows 軟體，程式碼公開透明，不僅安全免費、無廣告干擾，更能自由使用，邀您體驗純粹、強大且不受限的數位工作流。", url: "https://nextime5.blogspot.com/" }
 ];
 
