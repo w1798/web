@@ -22,6 +22,8 @@ const links = [
     { id: "FolderStudio", added: "2026-12-26", category: "app", title: "資料夾工作室", desc: "　批量建立編號或清單資料夾（前後置詞、巢狀路徑、預覽確認），產生目錄清單可複製或下載 list.txt，並可勾選圈選刪除檔案與資料夾，全部本機作業不上傳。", url: "https://myxchar.github.io/web/FolderStudio/" },
     { id: "ClassCompass", category: "app", title: "學生學籍查詢系統", desc: "　是現代化管理工具，支援 Excel 自動辨識姓名與班級座號。具備班級名冊、同名查詢與智慧搜尋，提供一鍵複製欄位、自訂字體大小與 Email 網域設定，打造高效直覺的行政作業體驗。", url: "ClassCompass" },
     { id: "NameFormatter", category: "app", title: "姓名中譯英格式轉換器", desc: "　本程式是一款專為「外文姓名中譯英」設計的格式自動化工具。使用者僅需輸入中文姓名，系統便能智慧識別姓氏與名字，並一鍵轉換為符合領務局規範的「姓,名1,名2;」格式。內建貼上、清除與複製功能，大幅提升行政處理效率與正確性。", url: "NameFormatter" },
+    { id: "UniversalSoftwareBootstrap", added: "2026-12-24", category: "app", title: "萬用軟體前導程式 USB", desc: "　Windows 軟體可攜化前導程式（Universal Software Bootstrap）：自動處理登錄檔備份還原、檔案同步與目錄連結，讓軟體放在非系統碟也能帶著個人設定走，系統還原後免重裝、免重設，關閉後自動收回資料、不在主機留下痕跡。", url: "https://github.com/w1798/Universal-Software-Bootstrap" },
+    { id: "FKeyStudio", added: "2026-12-27", category: "app", title: "功能鍵工作室 FKeyStudio", desc: "　Windows 桌面程式（需下載執行，非網頁版）：把 CapsLock、F1–F12 與滑鼠按鍵改成自己習慣的動作，CapsLock 單按／雙擊／長按三段自訂（預設中英切換／大小寫鎖定／當 Ctrl），圖形介面設定、套用即時生效、系統匣常駐，免安裝單檔 exe，原始碼公開。", url: "https://github.com/w1798/FKeyStudio/releases/latest" },
 
     { id: "nextime", category: "doc", title: "作者", desc: "　Charles Nextime(戴興能)", url: "https://myxchar.github.io/web/" }, 
     { id: "JsonCloudGuide", category: "doc", title: "JSON雲端備份申請", desc: "　跨平台同步，數據如影隨形申請說明，透過 Upstash 與 Firebase 雲端整合方案，您可以將本地 .json 設定檔透過雲端備份至雲端，輕鬆實現多裝置間的偏好設定共用，打造無縫接軌的數位體驗。", url: "JsonCloudGuide" },
@@ -37,7 +39,6 @@ const links = [
     { id: "VercountDash", category: "tool", title: "Vercount數據儀表板", desc: "　是為 Vercount 打造的視覺化儀表板，配合 JSONbin 服務能將資料存入雲端。支援多網址 PV/UV 即時監控與 30 日趨勢圖表。具備雙向雲端同步、自動緩衝更新及對比數據顯示，助您精準掌握多個專案的流量動態。", url: "VercountDash" },
     { id: "ClassDojoStats", category: "tool", title: "ClassDojo 點數統計", desc: "　專為教師打造的課堂管理工具，透過 ClassDojo 的 CSV 檔，系統能根據自訂關鍵字自動加減算出總點數。介面簡潔支援全班總覽，協助您高效掌握學生表現，是現代教室數據化管理的最佳助手。", url: "ClassDojoStats" }, 
     { id: "GutTracker", category: "tool", title: "順暢日記", desc: "　專為追蹤飲食與排便關聯設計。透過核心「位移對齊」分析技術，將瑣碎紀錄轉化為視覺化規律，助您精準掌握身體與飲食間的因果關係。結合現代化介面，提供最科學的個人化照護，讓守護腸道健康變得直觀且優雅。", url: "GutTracker" },
-    { id: "UniversalSoftwareBootstrap", added: "2026-12-24", category: "tool", title: "萬用軟體前導程式 USB", desc: "　Windows 軟體可攜化前導程式（Universal Software Bootstrap）：自動處理登錄檔備份還原、檔案同步與目錄連結，讓軟體放在非系統碟也能帶著個人設定走，系統還原後免重裝、免重設，關閉後自動收回資料、不在主機留下痕跡。", url: "https://github.com/w1798/Universal-Software-Bootstrap" },
     { id: "blogspot", category: "tool", title: "其他電腦程式", desc: "　Charles Nextime 的程式，提供一些好用的 Windows 軟體，程式碼公開透明，不僅安全免費、無廣告干擾，更能自由使用，邀您體驗純粹、強大且不受限的數位工作流。", url: "https://nextime5.blogspot.com/" }
 ];
 
