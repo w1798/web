@@ -25,6 +25,7 @@ const links = [
     { id: "UniversalSoftwareBootstrap", added: "2026-12-24", category: "app", title: "萬用軟體前導程式 USB", desc: "　Windows 軟體可攜化前導程式（Universal Software Bootstrap）：自動處理登錄檔備份還原、檔案同步與目錄連結，讓軟體放在非系統碟也能帶著個人設定走，系統還原後免重裝、免重設，關閉後自動收回資料、不在主機留下痕跡。", url: "https://github.com/w1798/Universal-Software-Bootstrap" },
     { id: "FKeyStudio", added: "2026-12-27", category: "app", title: "功能鍵工作室 FKeyStudio", desc: "　Windows 桌面程式（需下載執行，非網頁版）：把 CapsLock、F1–F12 與滑鼠按鍵改成自己習慣的動作，CapsLock 單按／雙擊／長按三段自訂（預設中英切換／大小寫鎖定／當 Ctrl），圖形介面設定、套用即時生效、系統匣常駐，免安裝單檔 exe，原始碼公開。", url: "https://github.com/w1798/FKeyStudio/releases/latest" },
     { id: "CalShorthand", added: "2026-12-27", category: "app", title: "日曆簡寫轉換", desc: "　用簡寫打行事（1225 全天、12311230 有時間、1228-2 節次、xN 每週重複），一鍵轉 Google 日曆 .ics，也能把 .ics/Excel 轉回簡寫文字，符號全可自訂，全部本機作業不上傳。", url: "https://myxchar.github.io/web/CalShorthand/" },
+    { id: "PlugLaunch", added: "2026-12-29", category: "app", title: "元件啟動器 PlugLaunch", desc: "　Windows 工具（需下載使用，非網頁版）：共用元件集中管理，.NET、UCRT、Java 等執行環境與函式庫只放一份，多支免安裝程式共用；每支程式用小設定檔寫明要載入的元件，載入後啟動，不安裝、不改系統 PATH，原始碼公開。", url: "https://github.com/w1798/PlugLaunch/releases/latest" },
 
     { id: "nextime", category: "doc", title: "作者", desc: "　Charles Nextime(戴興能)", url: "https://myxchar.github.io/web/" }, 
     { id: "JsonCloudGuide", category: "doc", title: "JSON雲端備份申請", desc: "　跨平台同步，數據如影隨形申請說明，透過 Upstash 與 Firebase 雲端整合方案，您可以將本地 .json 設定檔透過雲端備份至雲端，輕鬆實現多裝置間的偏好設定共用，打造無縫接軌的數位體驗。", url: "JsonCloudGuide" },
