@@ -45,15 +45,15 @@
   h2 .count{font-size:.85rem;color:var(--muted);font-weight:400}
   .hint{color:var(--muted);font-size:.92rem;margin:0 0 14px}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
-  .grid.small{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+  .grid.small{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
   .card{background:var(--card);border:1px solid var(--line);border-radius:16px;
     padding:16px 18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px}
   .card.big{border-top:5px solid var(--accent)}
   .card.next{border-top:5px solid var(--next);opacity:.92}
-  .card .top{display:flex;align-items:center;gap:10px}
+  .card .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;row-gap:4px}
   .icon{font-size:1.7rem;line-height:1}
-  .name{font-size:1.15rem;font-weight:700}
-  .tag{margin-left:auto;flex:none;font-size:.78rem;padding:2px 9px;border-radius:999px;
+  .name{font-size:1.15rem;font-weight:700;white-space:nowrap}
+  .tag{margin-left:38px;flex:none;flex-basis:calc(100% - 38px);width:fit-content;font-size:.78rem;padding:2px 9px;border-radius:999px;
     background:var(--accent-soft);color:var(--accent);font-weight:700}
   .card.next .tag{background:var(--next-soft);color:var(--next)}
   .desc{margin:0}
@@ -69,6 +69,8 @@
   footer a{color:var(--accent)}
   @media (max-width:560px){
     h1{font-size:1.55rem}
+    .months{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+    .months button{padding:6px 0}
     .grid,.grid.small{grid-template-columns:1fr}
     .card{padding:14px 16px;min-width:0}
     .top{flex-wrap:wrap;row-gap:4px}
@@ -92,7 +94,7 @@
 
   <footer>
     <p><a href="https://w1798.github.io/web/">回 Charles Nextime 網頁程式集</a></p>
-    <p>導師快速上手 1.0.1</p>
+    <p>導師快速上手 1.0.2</p>
   </footer>
 </div>
 
@@ -163,10 +165,31 @@ const TOOLS = [
     desc:"匯入學生姓名、生日 Excel，套用 Word 範本批次產生可列印的教師手冊名條。",
     prep:"學生姓名生日 Excel、Word 範本" },
 
-  { name:"博客來書單一鍵轉", icon:"📚", group:"anytime", when:"不定期",
+  { name:"一週天氣預報圖", icon:"🌦️", group:"anytime", when:"隨時",
+    url:"https://myxchar.github.io/web/WeatherChart/",
+    desc:"全台 22 縣市、368 鄉鎮即時天氣與一週逐時預報，溫度、降雨、風速圖表加明細表，開網頁就能看。",
+    prep:"想查的縣市／鄉鎮" },
+  { name:"博客來書單一鍵轉", icon:"📚", group:"anytime", when:"隨時",
     url:"https://w1798.github.io/web/BKL2excel/",
     desc:"到博客來找書，全選貼上就自動擷取書名、ISBN、售價，一鍵匯出書單貼進 Excel。",
     prep:"博客來書籍頁面" },
+  { name:"數學算術 PK 大賽", icon:"🧮", group:"anytime", when:"隨時",
+    url:"https://w1798.github.io/web/MathPKPro/",
+    desc:"雙人數學 PK：答對發動攻擊、連續答對與速答強化傷害，內建多元題型與打地鼠模式，適合觸屏或平板對戰。",
+    prep:"觸屏或平板（雙人）" },
+  { name:"專注追蹤器", icon:"🎯", group:"anytime", when:"隨時",
+    url:"https://w1798.github.io/web/SpeTeacher/",
+    desc:"即時記錄學生的行為頻率（如分心、離座），減少手動記錄，數據自動整理成統計報表。",
+    prep:"學生名單" },
+
+  { name:"KTV字幕工作室", icon:"🎤", group:"try", when:"試看看",
+    url:"https://myxchar.github.io/web/KtvStudio/",
+    desc:"上傳音樂或影片，逐字按鍵打節奏，自動產生卡拉OK逐字變色字幕，可匯出 ASS 或直接合成 KTV 影片。",
+    prep:"音樂或影片檔" },
+  { name:"QR碼 專業標籤產生器", icon:"🏷️", group:"try", when:"試看看",
+    url:"https://w1798.github.io/web/URL2StickPro/",
+    desc:"QR 碼標籤排版：圖文上下或左右並排，實線、虛線、無外框，自訂尺寸、字體、行高與紙張邊距，配合預切標籤紙。",
+    prep:"QR 碼內容、標籤紙規格" },
 ];
 
 const now = new Date();
@@ -225,6 +248,7 @@ function render() {
   const daily  = TOOLS.filter(t => t.group === "daily");
   const weekly = TOOLS.filter(t => t.group === "weekly");
   const anytime = TOOLS.filter(t => t.group === "anytime");
+  const tryTools = TOOLS.filter(t => t.group === "try");
   const isNow = viewMonth === thisMonth;
 
   main.innerHTML =
@@ -236,7 +260,8 @@ function render() {
       nextTasks, "next", false) +
     section("☀️ 每天常用", "天天都會用到的工具，固定放在這裡。", daily, "", true) +
     section("🔁 每週／每月", "排座位、排工作，定期處理一次。", weekly, "", true) +
-    section("🧰 隨時可用", "不定期需要時再打開。", anytime, "", true);
+    section("🧰 隨時可用", "平常隨時都能打開來用。", anytime, "", true) +
+    section("✨ 也可試看看", "有空玩玩看，說不定正好用得上。", tryTools, "", true);
 }
 
 document.getElementById("search").addEventListener("input", render);
