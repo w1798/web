@@ -8,7 +8,7 @@
     <link rel="apple-touch-icon" href="nextime.png">
     
 <script>
-    const APP_VER = "1.0.14t8";
+    const APP_VER = "1.0.14t9";
     const APP_ROOT = 1;
 </script>
 
@@ -639,7 +639,7 @@ function renderLinks() {
 
     let filteredData = currentCategory === 'all' ? [...links] : (
         currentCategory === 'fav' ? links.filter(i => favorites.includes(i.id)) :
-        currentCategory === 'fresh' ? links.filter(i => i.added).sort((a,b)=>b.added.localeCompare(a.added)).slice(0,10) :
+        currentCategory === 'fresh' ? links.filter(i => i.added).sort((a,b)=>b.added.localeCompare(a.added)).slice(0,12) :
         links.filter(i => i.category === currentCategory)
     );
     if (searchKeyword) {
