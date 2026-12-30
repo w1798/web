@@ -98,7 +98,7 @@ function renderLinks() {
 
     let filteredData = currentCategory === 'all' ? [...links] : (
         currentCategory === 'fav' ? links.filter(i => favorites.includes(i.id)) :
-        currentCategory === 'fresh' ? links.filter(i => i.added).sort((a,b)=>b.added.localeCompare(a.added)).slice(0,10) :
+        currentCategory === 'fresh' ? links.filter(i => i.added).sort((a,b)=>b.added.localeCompare(a.added)).slice(0,12) :
         links.filter(i => i.category === currentCategory)
     );
     if (searchKeyword) {
@@ -334,7 +334,7 @@ function updateSidebarCounts() {
             let count = 0;
             if (cat === 'all') count = links.length;
             else if (cat === 'fav') count = validFavorites.length;
-            else if (cat === 'fresh') count = Math.min(10, links.filter(l => l.added).length);
+            else if (cat === 'fresh') count = Math.min(12, links.filter(l => l.added).length);
             else count = links.filter(l => l.category === cat).length;
             
             el.innerText = `${CATEGORY_CONFIG[cat].label}(${count})`;
@@ -469,3 +469,4 @@ function renderRecent(){
 }
 
 function toggleRecent(){localStorage.setItem('recent_open',localStorage.getItem('recent_open')==='1'?'0':'1');renderRecent();}
+

@@ -9,11 +9,11 @@
     
 <script>
     document.documentElement.style.visibility = 'hidden';
-    const APP_VER = "1.0.13";
+    const APP_VER = "1.0.14";
     const APP_ROOT = 1;
 </script>
 
-<script src="loader_engine.js?ver=1.0.13"></script>
+<script src="loader_engine.js?ver=1.0.14"></script>
 
 </head>
 <body>
@@ -35,7 +35,10 @@
                 <button id="cat-open-btn" class="view-btn" onclick="toggleCatSheet(true)">分類 ▾</button>
             </div>
         </header>
+        <div class="guide-row">
+        <a class="guide-btn" href="TeacherGuide/"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAMAAABiM0N1AAAAwFBMVEVHcEzM1t33qzP/rDPZnoL/rDPM1t3ZnoL/rDPjom//rDPM1t3M1t3ZnoLM1t2isrzT1cry4JfY4OXSwLnZsZ3QxYfzyVv////+1VlplUGxyqDZpjj/rDOboj6zoDdckTv8zFJnIhP/sDj1+PPm69XW5M94pF2KTSTn7e2GmTr/3F2FrWyym23/u0CcvInnqWrCmzmYXiv1+Prgo1bayVfTilPE1b3lt07ZnoKTsXHCwFDqtFiueTXCaU/13Hn39N+VC775AAAADnRSTlMASPrTYGvfxzscmZ+P790z3YEAAAN3SURBVHhenNfZbuIwGAVgFEANSL31ln0P+751mXn/t5r8dcAxLrYz56Iilfh0bOcXyQAyerv2zNtooGbCmb7URHHer/+V92dJ9OnbSXZGACxp1Ct0CdJIKbS0BOhsRltqqVQCmpqJYOv5bbyw0ShUUiAjEzq+FC+IjBDLcMaotJ7A85U4GwN0xpDzg5EQKakWKjHOm0645MzM8TXZaKAFxreIYbwAhm59fcaaRlkeRTXGFBzPN2WqOzUodBaOoZMGWmOcQSFwzHFfQmW71aFvlaEKCWcNC3N8u4x/h2gN588YlQqtTJVUiGEeJhWKdZL7K1QWPDep0HyukaaaoZW3Op3PddLQFkrJHBKnryTt9HvddfGQ1YNKJdTVTf8DisEQFsdS0i3o6qb/Ii1LwuIV///qBcTOtDP9SOkjFYMFc0mFMF50pt+T9kdJ7BMhqVBn+sP23F9K0JWo0JrBtxmj9+kPeSFDVs/QArdh9+mfAUQ4cEmSCgkAVUlyaXs930f0XBQY50VR3qefdla2S5JkK6Btc7njEGkhdY/E9HtiZVUDfQnoq4GqFm1HRIXE9IdWUPrL0OZZ2Zn+cgaQqOAJyAO3s9tjCVJCBYR2lSgEcLVDHcjtQnTxHOoAZHH+zqAL1fg5tWcJTSUoV6A8tITGpseawA5yJgYIdlsGPg8QGUphZQYo2vpEgr5/IjkEChkh6sRqo08JinW//SKBefqHEzMEEtE7xHEtH0YDQ6Gx9VPtkQPodIByj4u20GZgDc04dGqO6wRbfTic4DPf8s3VAKmLO3zLIdzpA0Uf/OhPHeaEwEFXE6RKEIL4nY0Qv/64aiD7m4AEUX8ooujZQTTqDUGOsVSKxMfoBUR1zLo4kjgm5AcjBD7/qW8UoF4vfov9/i+0QHGT5g9qwGxfixc/21dRtt9nOXSB8F7/2rFjHgRhIAzDNDE1BvyuFFhccWgcbzBO5f//K7FVr6S0g7PPyPDmOKZjYeZRTtH6cTwOBoHjtdTfEldeWQS6VdVzfTQAJMSzl07PLw4fWpV/IAzANsTLt+Pnd0h0sqfjfkdCUlo4sEi0za4OKY7MZyCwTJTOlFPIQ45oiqGJ7nMegmpyOg9ZIrrEEK1cHtKVgSQEIgA+fDIARFZC5ZFabFmHKGzJpA/r+9Yo8XEgUX83lBmDskKo6h/60ROGNUdhrxK+dAAAAABJRU5ErkJggg==" alt="" style="height:1.5em;width:1.5em;vertical-align:-0.35em"> 導師快速上手<b class="go">點我開始</b></a>
         <div class="search-row"><input id="search-box" type="search" placeholder="搜尋程式名稱或說明…" oninput="onSearch(this.value)"></div>
+        </div>
         <div id="recent-row"></div>
         <div id="link-container" class="simple-view"></div>
         <div id="comment-area" class="giscus-container" style="margin-top: 50px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 30px; padding-bottom: 150px; padding-left: 20px; padding-right: 20px;">

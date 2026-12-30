@@ -460,3 +460,22 @@ header {
   #search-box{background:#2e2e4a;color:#f0f0f8;border-color:rgba(255,255,255,.3)}
   .recent-chip{background:#2e2e4a;color:#f0f0f8;border:1px solid rgba(255,255,255,.14);border-left-width:5px}
 }
+
+
+.guide-row{display:flex;gap:12px;margin:10px 20px 0;align-items:stretch}
+.guide-row .search-row{flex:1;padding:0;display:flex}
+.guide-row #search-box{height:100%}
+.guide-btn{flex:none;display:flex;align-items:center;gap:12px;padding:12px 20px;
+  background:linear-gradient(135deg,#f59e0b,#ea580c);border:2px solid #fff;border-radius:14px;
+  text-decoration:none;color:#fff;font-size:1.45rem;font-weight:800;letter-spacing:.03em;
+  box-shadow:0 4px 14px rgba(234,88,12,.45);white-space:nowrap;animation:guidePulse 1.6s ease-in-out infinite alternate}
+.guide-btn span{font-size:.95rem;font-weight:500;color:rgba(255,255,255,.92)}
+.guide-btn .go{margin-left:2px;flex:none;background:#fff;color:#ea580c;border-radius:999px;
+  padding:4px 14px;font-size:1rem;font-weight:800;white-space:nowrap}
+.guide-btn:hover{transform:translateY(-1px)}
+@keyframes guidePulse{from{box-shadow:0 4px 14px rgba(234,88,12,.45)}
+  to{box-shadow:0 4px 22px rgba(234,88,12,.85)}}
+@media (max-width:760px){.guide-row{flex-direction:column}
+  .guide-btn{font-size:1.15rem;flex-wrap:nowrap;gap:8px;padding:10px 14px}
+  .guide-btn .go{font-size:.92rem;padding:3px 10px}}
+
