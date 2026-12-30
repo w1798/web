@@ -8,7 +8,7 @@
     <link rel="apple-touch-icon" href="nextime.png">
     
 <script>
-    const APP_VER = "1.0.14t9";
+    const APP_VER = "1.0.14t10";
     const APP_ROOT = 1;
 </script>
 
@@ -875,7 +875,7 @@ function updateSidebarCounts() {
             let count = 0;
             if (cat === 'all') count = links.length;
             else if (cat === 'fav') count = validFavorites.length;
-            else if (cat === 'fresh') count = Math.min(10, links.filter(l => l.added).length);
+            else if (cat === 'fresh') count = Math.min(12, links.filter(l => l.added).length);
             else count = links.filter(l => l.category === cat).length;
             
             el.innerText = `${CATEGORY_CONFIG[cat].label}(${count})`;
