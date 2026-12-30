@@ -13,13 +13,14 @@
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#171512; --card:#221f1b; --text:#f0eadf; --muted:#a89d8c;
-      --accent:#fb923c; --accent-soft:#3a2617; --line:#37312a;
-      --next:#7db3fc; --next-soft:#1d2c47;
-      --shadow:0 2px 10px rgba(0,0,0,.35);
+      --bg:#12100e; --card:#322c24; --text:#f5efe3; --muted:#c4b8a4;
+      --accent:#fb923c; --accent-soft:#4a2c14; --line:#5c5040;
+      --next:#93c5fd; --next-soft:#263a5e;
+      --shadow:0 3px 14px rgba(0,0,0,.55);
     }
   }
   *{box-sizing:border-box}
+  html,body{overflow-x:hidden}
   body{margin:0;background:var(--bg);color:var(--text);
     font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
     line-height:1.55}
@@ -69,13 +70,18 @@
   @media (max-width:560px){
     h1{font-size:1.55rem}
     .grid,.grid.small{grid-template-columns:1fr}
+    .card{padding:14px 16px;min-width:0}
+    .top{flex-wrap:wrap;row-gap:4px}
+    .name{font-size:1.02rem;white-space:nowrap}
+    .tag{font-size:.72rem;padding:2px 7px;margin-left:0}
+    .icon{font-size:1.45rem}
   }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAMAAABiM0N1AAAAwFBMVEVHcEzM1t33qzP/rDPZnoL/rDPM1t3ZnoL/rDPjom//rDPM1t3M1t3ZnoLM1t2isrzT1cry4JfY4OXSwLnZsZ3QxYfzyVv////+1VlplUGxyqDZpjj/rDOboj6zoDdckTv8zFJnIhP/sDj1+PPm69XW5M94pF2KTSTn7e2GmTr/3F2FrWyym23/u0CcvInnqWrCmzmYXiv1+Prgo1bayVfTilPE1b3lt07ZnoKTsXHCwFDqtFiueTXCaU/13Hn39N+VC775AAAADnRSTlMASPrTYGvfxzscmZ+P790z3YEAAAN3SURBVHhenNfZbuIwGAVgFEANSL31ln0P+751mXn/t5r8dcAxLrYz56Iilfh0bOcXyQAyerv2zNtooGbCmb7URHHer/+V92dJ9OnbSXZGACxp1Ct0CdJIKbS0BOhsRltqqVQCmpqJYOv5bbyw0ShUUiAjEzq+FC+IjBDLcMaotJ7A85U4GwN0xpDzg5EQKakWKjHOm0645MzM8TXZaKAFxreIYbwAhm59fcaaRlkeRTXGFBzPN2WqOzUodBaOoZMGWmOcQSFwzHFfQmW71aFvlaEKCWcNC3N8u4x/h2gN588YlQqtTJVUiGEeJhWKdZL7K1QWPDep0HyukaaaoZW3Op3PddLQFkrJHBKnryTt9HvddfGQ1YNKJdTVTf8DisEQFsdS0i3o6qb/Ii1LwuIV///qBcTOtDP9SOkjFYMFc0mFMF50pt+T9kdJ7BMhqVBn+sP23F9K0JWo0JrBtxmj9+kPeSFDVs/QArdh9+mfAUQ4cEmSCgkAVUlyaXs930f0XBQY50VR3qefdla2S5JkK6Btc7njEGkhdY/E9HtiZVUDfQnoq4GqFm1HRIXE9IdWUPrL0OZZ2Zn+cgaQqOAJyAO3s9tjCVJCBYR2lSgEcLVDHcjtQnTxHOoAZHH+zqAL1fg5tWcJTSUoV6A8tITGpseawA5yJgYIdlsGPg8QGUphZQYo2vpEgr5/IjkEChkh6sRqo08JinW//SKBefqHEzMEEtE7xHEtH0YDQ6Gx9VPtkQPodIByj4u20GZgDc04dGqO6wRbfTic4DPf8s3VAKmLO3zLIdzpA0Uf/OhPHeaEwEFXE6RKEIL4nY0Qv/64aiD7m4AEUX8ooujZQTTqDUGOsVSKxMfoBUR1zLo4kjgm5AcjBD7/qW8UoF4vfov9/i+0QHGT5g9qwGxfixc/21dRtt9nOXSB8F7/2rFjHgRhIAzDNDE1BvyuFFhccWgcbzBO5f//K7FVr6S0g7PPyPDmOKZjYeZRTtH6cTwOBoHjtdTfEldeWQS6VdVzfTQAJMSzl07PLw4fWpV/IAzANsTLt+Pnd0h0sqfjfkdCUlo4sEi0za4OKY7MZyCwTJTOlFPIQ45oiqGJ7nMegmpyOg9ZIrrEEK1cHtKVgSQEIgA+fDIARFZC5ZFabFmHKGzJpA/r+9Yo8XEgUX83lBmDskKo6h/60ROGNUdhrxK+dAAAAABJRU5ErkJggg==" alt="" style="height:1.5em;width:1.5em;vertical-align:-0.35em"> 導師快速上手</h1>
+    <h1><a href="../" style="color:inherit;text-decoration:none" title="回首頁"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAMAAABiM0N1AAAAwFBMVEVHcEzM1t33qzP/rDPZnoL/rDPM1t3ZnoL/rDPjom//rDPM1t3M1t3ZnoLM1t2isrzT1cry4JfY4OXSwLnZsZ3QxYfzyVv////+1VlplUGxyqDZpjj/rDOboj6zoDdckTv8zFJnIhP/sDj1+PPm69XW5M94pF2KTSTn7e2GmTr/3F2FrWyym23/u0CcvInnqWrCmzmYXiv1+Prgo1bayVfTilPE1b3lt07ZnoKTsXHCwFDqtFiueTXCaU/13Hn39N+VC775AAAADnRSTlMASPrTYGvfxzscmZ+P790z3YEAAAN3SURBVHhenNfZbuIwGAVgFEANSL31ln0P+751mXn/t5r8dcAxLrYz56Iilfh0bOcXyQAyerv2zNtooGbCmb7URHHer/+V92dJ9OnbSXZGACxp1Ct0CdJIKbS0BOhsRltqqVQCmpqJYOv5bbyw0ShUUiAjEzq+FC+IjBDLcMaotJ7A85U4GwN0xpDzg5EQKakWKjHOm0645MzM8TXZaKAFxreIYbwAhm59fcaaRlkeRTXGFBzPN2WqOzUodBaOoZMGWmOcQSFwzHFfQmW71aFvlaEKCWcNC3N8u4x/h2gN588YlQqtTJVUiGEeJhWKdZL7K1QWPDep0HyukaaaoZW3Op3PddLQFkrJHBKnryTt9HvddfGQ1YNKJdTVTf8DisEQFsdS0i3o6qb/Ii1LwuIV///qBcTOtDP9SOkjFYMFc0mFMF50pt+T9kdJ7BMhqVBn+sP23F9K0JWo0JrBtxmj9+kPeSFDVs/QArdh9+mfAUQ4cEmSCgkAVUlyaXs930f0XBQY50VR3qefdla2S5JkK6Btc7njEGkhdY/E9HtiZVUDfQnoq4GqFm1HRIXE9IdWUPrL0OZZ2Zn+cgaQqOAJyAO3s9tjCVJCBYR2lSgEcLVDHcjtQnTxHOoAZHH+zqAL1fg5tWcJTSUoV6A8tITGpseawA5yJgYIdlsGPg8QGUphZQYo2vpEgr5/IjkEChkh6sRqo08JinW//SKBefqHEzMEEtE7xHEtH0YDQ6Gx9VPtkQPodIByj4u20GZgDc04dGqO6wRbfTic4DPf8s3VAKmLO3zLIdzpA0Uf/OhPHeaEwEFXE6RKEIL4nY0Qv/64aiD7m4AEUX8ooujZQTTqDUGOsVSKxMfoBUR1zLo4kjgm5AcjBD7/qW8UoF4vfov9/i+0QHGT5g9qwGxfixc/21dRtt9nOXSB8F7/2rFjHgRhIAzDNDE1BvyuFFhccWgcbzBO5f//K7FVr6S0g7PPyPDmOKZjYeZRTtH6cTwOBoHjtdTfEldeWQS6VdVzfTQAJMSzl07PLw4fWpV/IAzANsTLt+Pnd0h0sqfjfkdCUlo4sEi0za4OKY7MZyCwTJTOlFPIQ45oiqGJ7nMegmpyOg9ZIrrEEK1cHtKVgSQEIgA+fDIARFZC5ZFabFmHKGzJpA/r+9Yo8XEgUX83lBmDskKo6h/60ROGNUdhrxK+dAAAAABJRU5ErkJggg==" alt="" style="height:1.5em;width:1.5em;vertical-align:-0.35em"> 導師快速上手</a></h1>
     <div class="sub" id="todayLine"></div>
   </header>
 
@@ -85,8 +91,8 @@
   <main id="main"></main>
 
   <footer>
-    <p><a href="https://w1798.github.io/web/">看全部程式（w1798 主頁）</a></p>
-    <p>導師快速上手 1.0.0</p>
+    <p><a href="https://w1798.github.io/web/">回 Charles Nextime 網頁程式集</a></p>
+    <p>導師快速上手 1.0.1</p>
   </footer>
 </div>
 

@@ -453,12 +453,12 @@ header {
 /* 1.0.9 深色卡片對比加強 */
 @media (prefers-color-scheme: dark){
   body{background:linear-gradient(135deg,#23233f,#1b2a4a) fixed}
-  .card{background:#2e2e4a;color:#f0f0f8;box-shadow:0 2px 10px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.14);border-left-width:5px}
-  .card:hover{background:#38385c}
+  .card{background:#3a3a60;color:#f0f0f8;box-shadow:0 2px 10px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.24);border-left-width:5px}
+  .card:hover{background:#454570}
   .card p{color:#c8c8dc}
   .card-stats{color:#a8a8c0}
-  #search-box{background:#2e2e4a;color:#f0f0f8;border-color:rgba(255,255,255,.3)}
-  .recent-chip{background:#2e2e4a;color:#f0f0f8;border:1px solid rgba(255,255,255,.14);border-left-width:5px}
+  #search-box{background:#3a3a60;color:#f0f0f8;border-color:rgba(255,255,255,.3)}
+  .recent-chip{background:#3a3a60;color:#f0f0f8;border:1px solid rgba(255,255,255,.14);border-left-width:5px}
 }
 
 
@@ -478,4 +478,5 @@ header {
 @media (max-width:760px){.guide-row{flex-direction:column}
   .guide-btn{font-size:1.15rem;flex-wrap:nowrap;gap:8px;padding:10px 14px}
   .guide-btn .go{font-size:.92rem;padding:3px 10px}}
+
 
