@@ -8,7 +8,7 @@
     <link rel="apple-touch-icon" href="nextime.png">
     
 <script>
-    const APP_VER = "1.0.14t2";
+    const APP_VER = "1.0.14t3";
     const APP_ROOT = 1;
 </script>
 
@@ -483,7 +483,7 @@ header {
 .guide-btn{flex:1.6;display:flex;align-items:center;gap:12px;padding:12px 20px;
   background:linear-gradient(135deg,#f59e0b,#ea580c);border:2px solid #fff;border-radius:14px;
   text-decoration:none;color:#fff;font-size:1.45rem;font-weight:800;letter-spacing:.03em;
-  box-shadow:0 4px 14px rgba(234,88,12,.45);animation:guidePulse 1.6s ease-in-out infinite alternate}
+  box-shadow:0 4px 14px rgba(234,88,12,.45);white-space:nowrap;animation:guidePulse 1.6s ease-in-out infinite alternate}
 .guide-btn span{font-size:.95rem;font-weight:500;color:rgba(255,255,255,.92)}
 .guide-btn .go{margin-left:auto;flex:none;background:#fff;color:#ea580c;border-radius:999px;
   padding:4px 14px;font-size:1rem;font-weight:800;white-space:nowrap}
@@ -516,7 +516,7 @@ header {
             </div>
         </header>
         <div class="guide-row">
-        <a class="guide-btn" href="TeacherGuide/test.html">🧑‍🏫 導師快速上手<span>依月份找工具，本月任務排最前面，下月提前預告</span><b class="go">點我開始 →</b></a>
+        <a class="guide-btn" href="TeacherGuide/test.html">🧑‍🏫 導師快速上手<b class="go">點我開始 →</b></a>
         <div class="search-row"><input id="search-box" type="search" placeholder="搜尋程式名稱或說明…" oninput="onSearch(this.value)"></div>
         </div>
         <div id="recent-row"></div>
