@@ -4,14 +4,6 @@
     --next:#2563eb; --next-soft:#e3ecfd;
     --shadow:0 2px 10px rgba(60,45,20,.08);
   }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#12100e; --card:#322c24; --text:#f5efe3; --muted:#c4b8a4;
-      --accent:#fb923c; --accent-soft:#4a2c14; --line:#5c5040;
-      --next:#93c5fd; --next-soft:#263a5e;
-      --shadow:0 3px 14px rgba(0,0,0,.55);
-    }
-  }
   *{box-sizing:border-box}
   html,body{overflow-x:hidden}
   body{margin:0;background:var(--bg);color:var(--text);

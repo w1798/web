@@ -1,5 +1,5 @@
 // 資料來源：導師工具清單（名稱／使用時間／用途），文案依主頁原介紹改寫。
-// group: daily=每天、weekly=每週每月、month=特定月份、anytime=不定期
+// group: daily=每天、weekly=每週每月、month=特定月分、anytime=不定期
 const TOOLS = [
   { name:"班級榮譽星", icon:"⭐", group:"daily", when:"每天",
     url:"https://w1798.github.io/web/ClassKudox/",
@@ -96,7 +96,7 @@ const thisMonth = now.getMonth() + 1;
 let viewMonth = thisMonth;
 
 document.getElementById("todayLine").innerHTML =
-  `今天是 <b>${thisMonth} 月 ${now.getDate()} 日</b>，先看這個月要用的工具；點月份可預覽其他月份。`;
+  `今天是 <b>${thisMonth} 月 ${now.getDate()} 日</b>，先看這個月要用的工具；點月分可預覽其他月分。`;
 
 const monthsNav = document.getElementById("months");
 for (let m = 1; m <= 12; m++) {
