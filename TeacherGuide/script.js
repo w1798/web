@@ -19,7 +19,7 @@ const TOOLS = [
     prep:"Windows 電腦（觸屏最佳），先下載程式" },
   { name:"功能鍵工作室 FKeyStudio", icon:"⌨️", group:"daily", when:"每天・Windows 程式",
     url:"https://github.com/w1798/FKeyStudio/releases/latest", desktop:true,
-    desc:"把常用快速鍵換到順手的位置：例如複製貼上改用 F2／F3，也可自訂其他功能鍵，免安裝單檔 exe。",
+    desc:"把常用快速鍵換到順手的位置：例如複製貼上改用 F2／F3，F1–F12 也可設為啟動常用程式，還有剪貼簿歷史，免安裝單檔 exe。",
     prep:"Windows 電腦，先下載程式" },
   { name:"日曆簡寫轉換", icon:"🗓️", group:"daily", when:"每天",
     url:"https://myxchar.github.io/web/CalShorthand/",
